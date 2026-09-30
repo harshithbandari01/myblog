@@ -5,16 +5,20 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#e0e0e0] bg-[#ffffff] mt-16">
+    <footer
+      className="mt-16 relative overflow-hidden bg-white border-t border-[#e0e0e0]"
+    >
       <div className="max-w-7xl mx-auto px-6 py-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-3">
               <Shield className="w-5 h-5 text-[#8b4513]" />
-              <span className="text-[#8b4513] font-bold">H45H_G4L4XY</span>
+              <span className="font-bold text-[#8b4513]">
+                H45H_G4L4XY
+              </span>
             </div>
-            <p className="text-[#3a5c3a] text-sm leading-relaxed">
+            <p className="text-sm leading-relaxed text-[#666666]">
               Cybersecurity Researcher | SOC Analyst | CTF Player.
               <br />
               Breaking things to understand how to protect them.
@@ -23,10 +27,10 @@ export default function Footer() {
 
           {/* Links */}
           <div>
-            <h3 className="text-[#8b4513] text-sm font-semibold mb-3">
+            <h3 className="text-sm font-semibold mb-3 text-[#8b4513]">
               Navigation
             </h3>
-            <ul className="space-y-2 text-sm text-[#3a5c3a]">
+            <ul className="space-y-2 text-sm text-[#666666]">
               {[
                 ["Home", "/"],
                 ["Blog", "/blog"],
@@ -48,7 +52,7 @@ export default function Footer() {
 
           {/* Social */}
           <div>
-            <h3 className="text-[#8b4513] text-sm font-semibold mb-3">
+            <h3 className="text-sm font-semibold mb-3 text-[#8b4513]">
               Connect
             </h3>
             <div className="flex gap-3">
@@ -56,7 +60,7 @@ export default function Footer() {
                 href="https://github.com/harshithbandari01"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 border border-[#e0e0e0] rounded-lg text-[#3a5c3a] hover:text-[#8b4513] hover:border-[#8b451333] transition-all"
+                className="p-2 rounded-lg border border-[#e0e0e0] text-[#666666] hover:text-[#8b4513] hover:border-[#8b451333] transition-all"
               >
                 <Github className="w-4 h-4" />
               </a>
@@ -64,7 +68,7 @@ export default function Footer() {
                 href="https://www.linkedin.com/in/bandari-harshith"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 border border-[#e0e0e0] rounded-lg text-[#3a5c3a] hover:text-[#8b4513] hover:border-[#8b451333] transition-all"
+                className="p-2 rounded-lg border border-[#e0e0e0] text-[#666666] hover:text-[#8b4513] hover:border-[#8b451333] transition-all"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
@@ -72,12 +76,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-[#e0e0e0] pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
-          <p className="text-[#2a3c2a] text-xs font-mono">
+        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-3 border-t border-[#e0e0e0]">
+          <p className="text-xs font-mono text-[#999999]">
             © {year} HARSHITH (H45H G4L4XY). All rights reserved.
           </p>
-          <div className="flex items-center gap-2 text-[#2a3c2a] text-xs font-mono">
-            <Terminal className="w-3 h-3" />
+          <div className="flex items-center gap-2 text-xs font-mono text-[#999999]">
+            <Terminal className="w-3 h-3 text-[#8b4513]" />
             <span>Built with Next.js + ❤️ + caffeine</span>
           </div>
         </div>

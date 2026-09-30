@@ -91,7 +91,7 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             className="md:hidden border-b border-[var(--border)] backdrop-blur-lg"
-            style={{ background: "rgba(10,10,10,0.92)" }}
+            style={{ background: "rgba(255,255,255,0.96)" }}
           >
             <div className="px-4 py-4 space-y-1">
               {NAV_ITEMS.map((item) => (

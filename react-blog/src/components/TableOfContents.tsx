@@ -50,7 +50,7 @@ function TableOfContents({ content }: { content: string }) {
   if (!headings.length) return null;
 
   return (
-    <nav className="sticky top-24 border border-[#e0e0e0] rounded-lg bg-[#f9f9f9] p-4 max-h-[calc(100vh-8rem)] overflow-y-auto">
+    <nav className="sticky top-24 border border-[rgba(139,69,19,0.15)] rounded-lg bg-[var(--card)] p-4 max-h-[calc(100vh-8rem)] overflow-y-auto">
       <div className="flex items-center gap-2 mb-3 text-[#8b4513] font-semibold text-sm">
         <List className="w-4 h-4" />
         Contents
@@ -63,7 +63,7 @@ function TableOfContents({ content }: { content: string }) {
               className={`block text-xs py-1 border-l-2 pl-2 transition-all duration-200 truncate ${
                 active === id
                   ? "border-[#8b4513] text-[#8b4513]"
-                  : "border-[#e0e0e0] text-[#4a7c4a] hover:text-[#ccffcc] hover:border-[#3a5c3a]"
+                  : "border-[rgba(139,69,19,0.15)] text-[var(--muted)] hover:text-[#ccffcc] hover:border-[var(--muted-dim)]"
               }`}
             >
               {text}

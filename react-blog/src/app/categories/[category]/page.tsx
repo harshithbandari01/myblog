@@ -91,9 +91,9 @@ export default function CategoryPage({ params }: Props) {
           {displayName}
         </h1>
         {description && (
-          <p className="text-[#4a7c4a] text-sm max-w-xl">{description}</p>
+          <p className="text-[var(--muted)] text-sm max-w-xl">{description}</p>
         )}
-        <p className="text-[#3a5c3a] text-xs mt-2">
+        <p className="text-[var(--muted-dim)] text-xs mt-2">
           {posts.length} post{posts.length !== 1 ? "s" : ""}
         </p>
       </div>
@@ -113,7 +113,7 @@ export default function CategoryPage({ params }: Props) {
           ))}
         </div>
       ) : (
-        <div className="text-center py-20 text-[#3a5c3a]">
+        <div className="text-center py-20 text-[var(--muted-dim)]">
           <p className="text-lg">No posts in this category yet.</p>
         </div>
       )}

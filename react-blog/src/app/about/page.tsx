@@ -49,27 +49,27 @@ export default function AboutPage() {
     <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 py-24">
       {/* Header */}
       <div className="text-center mb-16">
-        <div className="w-24 h-24 rounded-full border-2 border-[#8b4513] mx-auto mb-6 flex items-center justify-center bg-[#f9f9f9] shadow-md">
+        <div className="w-24 h-24 rounded-full border-2 border-[#8b4513] mx-auto mb-6 flex items-center justify-center bg-[var(--card)] shadow-md">
           <Shield className="w-10 h-10 text-[#8b4513]" />
         </div>
         <h1 className="text-4xl font-bold text-[#8b4513] mb-2">
           HARSHITH
         </h1>
-        <p className="text-[#333333] text-xl mb-2">
+        <p className="text-[var(--text)] text-xl mb-2">
           alias <span className="text-[#8b4513]">H45H G4L4XY</span>
         </p>
-        <p className="text-[#555555]">
+        <p className="text-[var(--text-muted)]">
           Cybersecurity Researcher | SOC Analyst | CTF Player
         </p>
       </div>
 
       {/* About text */}
-      <section className="mb-12 border border-[#e0e0e0] rounded-lg p-6 bg-[#f9f9f9]">
+      <section className="mb-12 border border-[rgba(139,69,19,0.15)] rounded-lg p-6 bg-[var(--card)]">
         <div className="flex items-center gap-2 mb-4 text-[#8b4513]">
           <Terminal className="w-5 h-5" />
           <h2 className="text-lg font-bold">whoami</h2>
         </div>
-        <div className="space-y-4 text-[#333333] leading-relaxed text-sm">
+        <div className="space-y-4 text-[var(--text)] leading-relaxed text-sm">
           <p>
             Hey! I&apos;m <strong className="text-[#8b4513]">HARSHITH</strong>,
             a cybersecurity enthusiast operating under the alias{" "}
@@ -99,7 +99,7 @@ export default function AboutPage() {
           {SKILLS.map(({ category, items }) => (
             <div
               key={category}
-              className="border border-[#e0e0e0] rounded-lg p-4 bg-[#f9f9f9]"
+              className="border border-[rgba(139,69,19,0.15)] rounded-lg p-4 bg-[var(--card)]"
             >
               <h3 className="text-[#8b4513] text-sm font-semibold mb-3">
                 {category}
@@ -108,7 +108,7 @@ export default function AboutPage() {
                 {items.map((item) => (
                   <span
                     key={item}
-                    className="text-xs px-2 py-1 rounded border border-[#e0e0e0] text-[#555555]"
+                    className="text-xs px-2 py-1 rounded border border-[rgba(139,69,19,0.15)] text-[var(--text-muted)]"
                   >
                     {item}
                   </span>
@@ -131,7 +131,7 @@ export default function AboutPage() {
               <span className="text-[#8b4513] text-xs font-mono bg-[#8b451315] border border-[#8b451333] px-2 py-1 rounded whitespace-nowrap">
                 {item.date}
               </span>
-              <p className="text-[#333333] text-sm pt-1">{item.event}</p>
+              <p className="text-[var(--text)] text-sm pt-1">{item.event}</p>
             </div>
           ))}
         </div>
@@ -141,7 +141,7 @@ export default function AboutPage() {
       <section className="border border-[#8b451333] rounded-lg p-6 bg-[#8b451308] text-center">
         <Zap className="w-8 h-8 text-[#8b4513] mx-auto mb-3" />
         <h2 className="text-lg font-bold text-[#8b4513] mb-2">Get in Touch</h2>
-        <p className="text-[#555555] text-sm mb-4">
+        <p className="text-[var(--text-muted)] text-sm mb-4">
           Open to collaboration, CTF teams, and discussions.
         </p>
         <a

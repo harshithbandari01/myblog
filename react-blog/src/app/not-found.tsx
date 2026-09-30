@@ -3,11 +3,11 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-4 text-center">
-      <div className="border border-[#8b451333] rounded-lg p-10 bg-[#f9f9f9] max-w-md">
+      <div className="border border-[#8b451333] rounded-lg p-10 bg-[var(--card)] max-w-md">
         <div className="text-[#8b4513] font-mono text-6xl font-bold mb-4">
           404
         </div>
-        <div className="text-[#4a7c4a] text-sm font-mono mb-6 space-y-1">
+        <div className="text-[var(--muted)] text-sm font-mono mb-6 space-y-1">
           <p>&gt; Page not found</p>
           <p>&gt; Target host unreachable</p>
           <p className="text-[#8b4513]">

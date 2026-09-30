@@ -9,65 +9,48 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'neon-green': '#8b4513',
-        'neon-green-dim': '#a0522d',
-        'neon-green-glow': 'rgba(139, 69, 19, 0.25)',
-        'cyber-dark': '#ffffff',
-        'cyber-darker': '#f5f5f5',
+        'neon-brown': '#8b4513',
+        'neon-brown-dim': '#a0522d',
+        'cyber-bg': '#ffffff',
         'cyber-card': '#f9f9f9',
+        'cyber-dark': '#f5f5f5',
         'cyber-border': '#e0e0e0',
         'cyber-text': '#333333',
         'cyber-muted': '#777777',
       },
       fontFamily: {
-        mono: ['Roboto Mono', 'monospace'],
-        sans: ['Roboto Mono', 'monospace'],
+        mono: ['Roboto Mono', 'Courier New', 'monospace'],
       },
       animation: {
-        'matrix-fall': 'matrixFall 20s linear infinite',
-        'glow-pulse': 'glowPulse 2s ease-in-out infinite',
-        'type-cursor': 'typeCursor 1s step-end infinite',
-        'scan-line': 'scanLine 4s linear infinite',
-        'fade-in': 'fadeIn 0.5s ease-in-out',
-        'slide-up': 'slideUp 0.5s ease-out',
+        'spin-slow': 'spin 8s linear infinite',
+        blink: 'blink 0.9s step-end infinite',
+        'fade-in': 'fadeIn 0.4s ease forwards',
+        'slide-up': 'slideUp 0.4s ease forwards',
+        scandown: 'scanDown 2.4s linear infinite',
       },
       keyframes: {
-        matrixFall: {
-          '0%': { transform: 'translateY(-100%)' },
-          '100%': { transform: 'translateY(100vh)' },
-        },
-        glowPulse: {
-          '0%, 100%': { filter: 'drop-shadow(0 0 8px #8b4513)' },
-          '50%': { filter: 'drop-shadow(0 0 20px #8b4513)' },
-        },
-        typeCursor: {
+        blink: {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0' },
         },
-        scanLine: {
-          '0%': { top: '0%' },
-          '100%': { top: '100%' },
-        },
         fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
+          from: { opacity: '0' },
+          to: { opacity: '1' },
         },
         slideUp: {
-          '0%': { transform: 'translateY(20px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
+          from: { opacity: '0', transform: 'translateY(12px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        scanDown: {
+          '0%': { transform: 'translateY(0)', opacity: '0.8' },
+          '95%': { opacity: '0.8' },
+          '100%': { transform: 'translateY(100vh)', opacity: '0' },
         },
       },
       boxShadow: {
-        neon: '0 0 10px #8b4513, 0 0 20px #8b4513, 0 0 40px #8b4513',
-        'neon-sm': '0 0 5px #8b4513, 0 0 10px #8b4513',
-        'neon-subtle': '0 0 5px rgba(139, 69, 19, 0.3)',
-      },
-      typography: {
-        DEFAULT: {
-          css: {
-            maxWidth: 'none',
-          },
-        },
+        neon: '0 0 10px rgba(139,69,19,0.2)',
+        'neon-strong': '0 0 20px rgba(139,69,19,0.3)',
+        card: '0 2px 12px rgba(0,0,0,0.06)',
       },
     },
   },

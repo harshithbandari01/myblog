@@ -26,12 +26,12 @@ export default function TagPage({ params }: Props) {
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-24">
       <h1 className="text-3xl font-bold text-[#8b4513] mb-2">#{params.tag}</h1>
-      <p className="text-[#4a7c4a] text-sm mb-8">
+      <p className="text-[var(--muted)] text-sm mb-8">
         {posts.length} post{posts.length !== 1 ? "s" : ""}
       </p>
 
       {/* All tags cloud */}
-      <div className="flex flex-wrap gap-2 mb-10 p-4 border border-[#e0e0e0] rounded-lg bg-[#f9f9f9]">
+      <div className="flex flex-wrap gap-2 mb-10 p-4 border border-[rgba(139,69,19,0.15)] rounded-lg bg-[var(--card)]">
         {allTags.map(({ name, count }) => (
           <Link
             key={name}
@@ -39,7 +39,7 @@ export default function TagPage({ params }: Props) {
             className={`text-xs px-2 py-1 rounded border transition-colors ${
               name === params.tag
                 ? "border-[#8b4513] text-[#8b4513] bg-[#8b451315]"
-                : "border-[#e0e0e0] text-[#3a5c3a] hover:text-[#8b4513] hover:border-[#8b451333]"
+                : "border-[rgba(139,69,19,0.15)] text-[var(--muted-dim)] hover:text-[#8b4513] hover:border-[#8b451333]"
             }`}
           >
             #{name} ({count})
@@ -54,7 +54,7 @@ export default function TagPage({ params }: Props) {
           ))}
         </div>
       ) : (
-        <div className="text-center py-20 text-[#3a5c3a]">
+        <div className="text-center py-20 text-[var(--muted-dim)]">
           No posts with this tag.
         </div>
       )}

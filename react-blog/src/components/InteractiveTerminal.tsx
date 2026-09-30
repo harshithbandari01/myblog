@@ -11,9 +11,9 @@ const BOOT_LINES: BootLine[] = [
   { text: "Booting H45H G4L4XY cyber lab...", color: "#a0522d" },
   { text: "Initializing terminal...", color: "#8b4513" },
   { text: "Loading cybersecurity tools...", color: "#8b4513" },
-  { text: "Practicing packet analysis...", color: "#8b4513" },
-  { text: "Solving CTF challenges...", color: "#a0522d" },
-  { text: "Writing security blogs...", color: "#8b4513" },
+  { text: "Practicing packet analysis...", color: "#a0522d" },
+  { text: "Solving CTF challenges...", color: "#8b4513" },
+  { text: "Writing security blogs...", color: "#a0522d" },
   { text: "Learning never stops.", color: "#8b4513" },
 ];
 
@@ -297,7 +297,7 @@ export default function InteractiveTerminal() {
           <span style={{ color: "#8b4513" }} className="select-none">
             h45h@cyberlab:~${" "}
           </span>
-          <span style={{ color: "#333333" }}>{line.text}</span>
+          <span style={{ color: "var(--text)" }}>{line.text}</span>
         </div>
       );
     }
@@ -352,8 +352,8 @@ export default function InteractiveTerminal() {
       style={{
         minHeight: 340,
         maxHeight: 420,
-        background: "#ffffff",
-        border: "1px solid #cccccc",
+        background: "var(--bg)",
+        border: "1px solid rgba(139,69,19,0.2)",
         boxShadow:
           "0 0 30px rgba(139,69,19,0.08), inset 0 0 30px rgba(255,255,255,0.05)",
       }}
@@ -362,7 +362,7 @@ export default function InteractiveTerminal() {
       {/* Title bar */}
       <div
         className="flex items-center gap-2 px-4 py-2 flex-shrink-0"
-        style={{ background: "#f5f5f5", borderBottom: "1px solid #cccccc" }}
+        style={{ background: "var(--bg-alt)", borderBottom: "1px solid rgba(139,69,19,0.2)" }}
       >
         <div className="w-3 h-3 rounded-full bg-[#ff5f57] shadow-md" />
         <div className="w-3 h-3 rounded-full bg-[#febc2e] shadow-md" />
@@ -391,7 +391,7 @@ export default function InteractiveTerminal() {
           className="absolute inset-0 pointer-events-none z-10 opacity-[0.03]"
           style={{
             background:
-              "repeating-linear-gradient(0deg, transparent, transparent 3px, #e0e0e0 3px, #e0e0e0 4px)",
+              "repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(139,69,19,0.15) 3px, rgba(139,69,19,0.15) 4px)",
           }}
         />
 
@@ -413,7 +413,7 @@ export default function InteractiveTerminal() {
               </span>
               <span
                 className="whitespace-pre-wrap break-all"
-                style={{ color: "#333333" }}
+                style={{ color: "var(--text)" }}
               >
                 {inputVal}
               </span>

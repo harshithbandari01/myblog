@@ -51,11 +51,11 @@ export default function TerminalWidget() {
   return (
     <div className="relative border border-[#8b451333] rounded-lg bg-white/80 backdrop-blur-sm overflow-hidden shadow-md w-full max-w-xl">
       {/* Terminal bar */}
-      <div className="flex items-center gap-2 px-4 py-2 bg-[#f9f9f9] border-b border-[#e0e0e0]">
+      <div className="flex items-center gap-2 px-4 py-2 bg-[var(--card)] border-b border-[rgba(139,69,19,0.15)]">
         <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
         <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
         <div className="w-3 h-3 rounded-full bg-[#28c840]" />
-        <span className="ml-2 text-[#4a7c4a] text-xs">soc-monitor — bash</span>
+        <span className="ml-2 text-[var(--muted)] text-xs">soc-monitor — bash</span>
       </div>
 
       {/* Terminal output */}

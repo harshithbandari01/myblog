@@ -141,12 +141,12 @@ function HeroTyping() {
 
   return (
     <>
-      {/* HARSHITH — always static, neon green */}
+      {/* HARSHITH — always static, blazing neon green */}
       <h1
         className="text-5xl md:text-7xl font-bold mb-2 tracking-tight"
         style={{
           color: "#8b4513",
-          textShadow: "0 0 30px rgba(139,69,19,0.25)",
+          textShadow: "0 0 20px rgba(139,69,19,0.3)",
         }}
       >
         HARSHITH
@@ -155,13 +155,13 @@ function HeroTyping() {
       {/* "alias" label */}
       <div className="text-[var(--muted)] text-lg mb-1 font-mono">alias</div>
 
-      {/* H45H G4L4XY — types and deletes in a loop, white text */}
+      {/* H45H G4L4XY — types and deletes in a loop */}
       <div
         className="text-3xl md:text-5xl font-bold text-[var(--text)] mb-6 tracking-wider"
         style={{ minHeight: "1.2em" }}
       >
         {text}
-        <span className="inline-block w-[3px] h-[0.8em] bg-[#8b4513] ml-[2px] align-middle animate-[blink_0.75s_step-end_infinite]" />
+        <span className="inline-block w-[3px] h-[0.8em] bg-[#8b4513] ml-[2px] align-middle animate-[blink_0.75s_step-end_infinite]" style={{ boxShadow: "0 0 8px #8b4513" }} />
       </div>
     </>
   );
@@ -213,19 +213,43 @@ export default function HeroSection() {
             <div className="flex flex-wrap gap-3 mb-10">
               <Link
                 href="/blog"
-                className="px-5 py-2.5 rounded-lg bg-[#8b4513] text-white font-bold text-sm hover:bg-[#a0522d] transition-colors shadow-md hover:shadow-md"
+                className="px-5 py-2.5 rounded-lg font-bold text-sm transition-all duration-200"
+                style={{
+                  background: "rgba(139,69,19,0.15)",
+                  border: "1px solid rgba(139,69,19,0.5)",
+                  color: "#8b4513",
+                  boxShadow: "0 0 12px rgba(139,69,19,0.2), inset 0 0 12px rgba(139,69,19,0.05)",
+                }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLElement).style.background = "rgba(139,69,19,0.25)";
+                  (e.currentTarget as HTMLElement).style.boxShadow = "0 0 20px rgba(139,69,19,0.4), inset 0 0 20px rgba(139,69,19,0.1)";
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLElement).style.background = "rgba(139,69,19,0.15)";
+                  (e.currentTarget as HTMLElement).style.boxShadow = "0 0 12px rgba(139,69,19,0.2), inset 0 0 12px rgba(139,69,19,0.05)";
+                }}
               >
                 Read Blog
               </Link>
               <Link
                 href="/categories/picoctf"
-                className="px-5 py-2.5 rounded-lg border border-[#8b4513] text-[#8b4513] font-bold text-sm hover:bg-[#8b451315] transition-colors"
+                className="px-5 py-2.5 rounded-lg font-bold text-sm transition-all duration-200"
+                style={{
+                  border: "1px solid rgba(139,69,19,0.3)",
+                  color: "#a0522d",
+                  background: "transparent",
+                }}
               >
                 CTF Writeups
               </Link>
               <Link
                 href="/about"
-                className="px-5 py-2.5 rounded-lg border border-[#e0e0e0] text-[#4a7c4a] font-bold text-sm hover:border-[#3a5c3a] hover:text-[#ccffcc] transition-colors"
+                className="px-5 py-2.5 rounded-lg font-bold text-sm transition-all duration-200"
+                style={{
+                  border: "1px solid rgba(139,69,19,0.2)",
+                  color: "var(--muted)",
+                  background: "transparent",
+                }}
               >
                 About Me
               </Link>
@@ -260,13 +284,13 @@ export default function HeroSection() {
             {STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="border border-[var(--border)] rounded-lg p-4 bg-[var(--card)] hover:border-[var(--neon)] hover:border-opacity-30 transition-colors"
+                className="rounded-lg p-4 transition-all duration-300 border border-[#e0e0e0] bg-white hover:border-[#8b451333] hover:shadow-sm"
               >
                 <div className="text-2xl mb-1">{stat.icon}</div>
-                <div className="text-[var(--neon)] text-2xl font-bold">
+                <div className="text-2xl font-bold text-[#8b4513]">
                   {stat.value}
                 </div>
-                <div className="text-[var(--muted)] text-xs">{stat.label}</div>
+                <div className="text-xs text-[#777777]">{stat.label}</div>
               </div>
             ))}
           </div>

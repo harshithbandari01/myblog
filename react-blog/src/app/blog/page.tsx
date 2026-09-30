@@ -18,9 +18,9 @@ export default function BlogPage() {
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-24">
       <div className="mb-10">
         <h1 className="text-3xl font-bold text-[#8b4513] mb-2">
-          <span className="text-[#4a7c4a]">&gt;</span> All Posts
+          <span className="text-[var(--muted)]">&gt;</span> All Posts
         </h1>
-        <p className="text-[#4a7c4a] text-sm">
+        <p className="text-[var(--muted)] text-sm">
           {posts.length} article{posts.length !== 1 ? "s" : ""} published
         </p>
       </div>
@@ -40,7 +40,7 @@ export default function BlogPage() {
       </div>
 
       {posts.length === 0 && (
-        <div className="text-center py-20 text-[#3a5c3a]">
+        <div className="text-center py-20 text-[var(--muted-dim)]">
           <p className="text-lg">No posts found.</p>
           <p className="text-sm mt-2">
             Run the migration script to import your posts.
