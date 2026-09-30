@@ -14,12 +14,12 @@ export const metadata: Metadata = {
     "security research",
     "H45H G4L4XY",
   ],
-  authors: [{ name: "HARSHITH", url: "https://bandarisgalaxy.github.io" }],
+  authors: [{ name: "HARSHITH", url: "https://harshithbandari01.github.io/myblog" }],
   openGraph: {
     title: "H45H G4L4XY | Cybersecurity Blog",
     description: "Cybersecurity Researcher | SOC Analyst | CTF Player",
     type: "website",
-    url: "https://bandarisgalaxy.github.io",
+    url: "https://harshithbandari01.github.io/myblog",
   },
 };
 

@@ -12,7 +12,7 @@ export default function CategoriesPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-24">
-      <h1 className="text-3xl font-bold text-[#00ff41] mb-2">
+      <h1 className="text-3xl font-bold text-[#8b4513] mb-2">
         <span className="text-[#4a7c4a]">&gt;</span> Categories
       </h1>
       <p className="text-[#4a7c4a] text-sm mb-10">
@@ -27,7 +27,7 @@ export default function CategoriesPage() {
           const posts = getPostsByCategory(name).slice(0, 4);
           return (
             <div key={name}>
-              <h2 className="text-xl font-bold text-[#00ff41] mb-4">
+              <h2 className="text-xl font-bold text-[#8b4513] mb-4">
                 {name}{" "}
                 <span className="text-[#3a5c3a] text-sm font-normal">
                   ({posts.length} posts)

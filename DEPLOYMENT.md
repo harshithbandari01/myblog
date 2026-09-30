@@ -16,7 +16,7 @@ Your blog is now configured to automatically deploy to GitHub Pages using Next.j
 ### 📁 Repository Structure
 
 ```
-h45h-g4l4xy.github.io/
+myblog/
 ├── react-blog/              # Your Next.js blog (active)
 │   ├── _posts/              # Blog posts (markdown)
 │   ├── public/              # Static assets

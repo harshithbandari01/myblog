@@ -44,7 +44,7 @@ export default function BlogPostPage({ params }: Props) {
       {/* Back link */}
       <Link
         href="/blog"
-        className="inline-flex items-center gap-2 text-[#4a7c4a] hover:text-[#00ff41] transition-colors text-sm mb-8"
+        className="inline-flex items-center gap-2 text-[#555555] hover:text-[#8b4513] transition-colors text-sm mb-8"
       >
         <ArrowLeft className="w-4 h-4" /> Back to Blog
       </Link>
@@ -71,19 +71,19 @@ export default function BlogPostPage({ params }: Props) {
           </div>
 
           {/* Title */}
-          <h1 className="text-3xl md:text-4xl font-bold text-[#ccffcc] mb-4 leading-tight">
+          <h1 className="text-3xl md:text-4xl font-bold text-[#8b4513] mb-4 leading-tight">
             {post.title}
           </h1>
 
           {/* Description */}
           {post.description && (
-            <p className="text-[#4a7c4a] text-base mb-6 leading-relaxed border-l-4 border-[#1a2a1a] pl-4">
+            <p className="text-[#333333] text-base mb-6 leading-relaxed border-l-4 border-[#e0e0e0] pl-4">
               {post.description}
             </p>
           )}
 
           {/* Meta */}
-          <div className="flex flex-wrap items-center gap-4 text-xs text-white mb-8 border-y border-[#1a2a1a] py-4">
+          <div className="flex flex-wrap items-center gap-4 text-xs text-[#333333] mb-8 border-y border-[#e0e0e0] py-4">
             <span className="flex items-center gap-1.5">
               <User className="w-3.5 h-3.5" />
               {post.author}
@@ -105,15 +105,15 @@ export default function BlogPostPage({ params }: Props) {
 
           {/* Tags */}
           {post.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 mt-10 pt-6 border-t border-[#1a2a1a]">
-              <span className="text-xs text-[#3a5c3a] flex items-center gap-1">
+            <div className="flex flex-wrap gap-2 mt-10 pt-6 border-t border-[#e0e0e0]">
+              <span className="text-xs text-[#555555] flex items-center gap-1">
                 <Tag className="w-3 h-3" /> Tags:
               </span>
               {post.tags.map((tag) => (
                 <Link
                   key={tag}
                   href={`/tags/${tag}`}
-                  className="text-xs px-2 py-1 rounded border border-[#1a2a1a] text-[#3a5c3a] hover:text-[#00ff41] hover:border-[#00ff4133] transition-colors"
+                  className="text-xs px-2 py-1 rounded border border-[#e0e0e0] text-[#555555] hover:text-[#8b4513] hover:border-[#8b451333] transition-colors"
                 >
                   #{tag}
                 </Link>
@@ -124,7 +124,7 @@ export default function BlogPostPage({ params }: Props) {
           {/* Related posts */}
           {related.length > 0 && (
             <div className="mt-12">
-              <h2 className="text-xl font-bold text-[#00ff41] mb-5">
+              <h2 className="text-xl font-bold text-[#8b4513] mb-5">
                 Related Posts
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

@@ -8,13 +8,13 @@ interface BootLine {
   color: string;
 }
 const BOOT_LINES: BootLine[] = [
-  { text: "Booting H45H G4L4XY cyber lab...", color: "#00ffff" },
-  { text: "Initializing terminal...", color: "#ffff00" },
-  { text: "Loading cybersecurity tools...", color: "#00ff41" },
-  { text: "Practicing packet analysis...", color: "#5599ff" },
-  { text: "Solving CTF challenges...", color: "#ff55ff" },
-  { text: "Writing security blogs...", color: "#ff9900" },
-  { text: "Learning never stops.", color: "#00ffaa" },
+  { text: "Booting H45H G4L4XY cyber lab...", color: "#a0522d" },
+  { text: "Initializing terminal...", color: "#8b4513" },
+  { text: "Loading cybersecurity tools...", color: "#8b4513" },
+  { text: "Practicing packet analysis...", color: "#8b4513" },
+  { text: "Solving CTF challenges...", color: "#a0522d" },
+  { text: "Writing security blogs...", color: "#8b4513" },
+  { text: "Learning never stops.", color: "#8b4513" },
 ];
 
 // ── Static command registry ────────────────────────────────────────────────
@@ -72,9 +72,9 @@ const COMMANDS: Record<string, CmdFn> = {
     "  \u2022 SIEM & log analysis",
   ],
   contact: () => [
-    "GitHub  : https://github.com/H45h-G4L4XY",
+    "GitHub  : https://github.com/harshithbandari01",
     "LinkedIn: (placeholder)",
-    "Blog    : https://bandarisgalaxy.github.io",
+    "Blog    : https://harshithbandari01.github.io/myblog",
   ],
   echo: (args) => [args.join(" ") || ""],
   clear: () => ["__CLEAR__"],
@@ -294,10 +294,10 @@ export default function InteractiveTerminal() {
     if (line.kind === "command") {
       return (
         <div key={line.id} className="leading-relaxed">
-          <span style={{ color: "#2255cc" }} className="select-none">
+          <span style={{ color: "#8b4513" }} className="select-none">
             h45h@cyberlab:~${" "}
           </span>
-          <span style={{ color: "#ffffff" }}>{line.text}</span>
+          <span style={{ color: "#333333" }}>{line.text}</span>
         </div>
       );
     }
@@ -317,7 +317,7 @@ export default function InteractiveTerminal() {
         <div
           key={line.id}
           className="leading-relaxed font-semibold"
-          style={{ color: "#00ff41" }}
+          style={{ color: "#8b4513" }}
         >
           {line.text}
         </div>
@@ -328,7 +328,7 @@ export default function InteractiveTerminal() {
         <div
           key={line.id}
           className="leading-relaxed"
-          style={{ color: "#ff5555" }}
+          style={{ color: "#cc0000" }}
         >
           {line.text}
         </div>
@@ -338,7 +338,7 @@ export default function InteractiveTerminal() {
       <div
         key={line.id}
         className="leading-relaxed"
-        style={{ color: "#88cc88" }}
+        style={{ color: "#5c3a21" }}
       >
         {line.text}
       </div>
@@ -352,30 +352,30 @@ export default function InteractiveTerminal() {
       style={{
         minHeight: 340,
         maxHeight: 420,
-        background: "#050505",
-        border: "1px solid #1a2a1a",
+        background: "#ffffff",
+        border: "1px solid #cccccc",
         boxShadow:
-          "0 0 30px rgba(0,255,65,0.08), inset 0 0 30px rgba(0,0,0,0.4)",
+          "0 0 30px rgba(139,69,19,0.08), inset 0 0 30px rgba(255,255,255,0.05)",
       }}
       onClick={focusInput}
     >
       {/* Title bar */}
       <div
         className="flex items-center gap-2 px-4 py-2 flex-shrink-0"
-        style={{ background: "#0d0d0d", borderBottom: "1px solid #1a2a1a" }}
+        style={{ background: "#f5f5f5", borderBottom: "1px solid #cccccc" }}
       >
-        <div className="w-3 h-3 rounded-full bg-[#ff5f57] shadow-[0_0_4px_#ff5f57]" />
-        <div className="w-3 h-3 rounded-full bg-[#febc2e] shadow-[0_0_4px_#febc2e]" />
-        <div className="w-3 h-3 rounded-full bg-[#28c840] shadow-[0_0_4px_#28c840]" />
+        <div className="w-3 h-3 rounded-full bg-[#ff5f57] shadow-md" />
+        <div className="w-3 h-3 rounded-full bg-[#febc2e] shadow-md" />
+        <div className="w-3 h-3 rounded-full bg-[#28c840] shadow-md" />
         <span
           className="ml-3 text-xs tracking-wide"
-          style={{ color: "#4a7c4a" }}
+          style={{ color: "#8b4513" }}
         >
           h45h@cyberlab — bash
         </span>
         <span
           className="ml-auto text-[10px]"
-          style={{ color: "#4a7c4a", opacity: 0.5 }}
+          style={{ color: "#8b4513", opacity: 0.5 }}
         >
           {interactive ? "INTERACTIVE" : "BOOTING..."}
         </span>
@@ -391,7 +391,7 @@ export default function InteractiveTerminal() {
           className="absolute inset-0 pointer-events-none z-10 opacity-[0.03]"
           style={{
             background:
-              "repeating-linear-gradient(0deg, transparent, transparent 3px, #000 3px, #000 4px)",
+              "repeating-linear-gradient(0deg, transparent, transparent 3px, #e0e0e0 3px, #e0e0e0 4px)",
           }}
         />
 
@@ -407,19 +407,19 @@ export default function InteractiveTerminal() {
             >
               <span
                 className="flex-shrink-0 select-none whitespace-nowrap"
-                style={{ color: "#2255cc" }}
+                style={{ color: "#8b4513" }}
               >
                 h45h@cyberlab:~${" "}
               </span>
               <span
                 className="whitespace-pre-wrap break-all"
-                style={{ color: "#ffffff" }}
+                style={{ color: "#333333" }}
               >
                 {inputVal}
               </span>
               <span
                 className="flex-shrink-0 select-none"
-                style={{ opacity: cursorBlink ? 1 : 0, color: "#00ff41" }}
+                style={{ opacity: cursorBlink ? 1 : 0, color: "#8b4513" }}
               >
                 &#x2588;
               </span>
@@ -428,9 +428,9 @@ export default function InteractiveTerminal() {
             <button
               className="md:hidden flex-shrink-0 ml-2 px-2 py-0.5 rounded text-xs font-bold select-none"
               style={{
-                color: "#00ff41",
-                border: "1px solid #00ff4155",
-                background: "rgba(0,255,65,0.08)",
+                color: "#8b4513",
+                border: "1px solid #8b451355",
+                background: "rgba(139,69,19,0.08)",
               }}
               onPointerDown={(e) => {
                 e.preventDefault();
@@ -448,7 +448,7 @@ export default function InteractiveTerminal() {
         {!interactive && (
           <span
             className="inline-block select-none"
-            style={{ opacity: cursorBlink ? 1 : 0, color: "#00ff41" }}
+            style={{ opacity: cursorBlink ? 1 : 0, color: "#8b4513" }}
           >
             █
           </span>

@@ -23,18 +23,18 @@ export function slugify(str: string): string {
 
 export function getCategoryColor(category: string): string {
   const colors: Record<string, string> = {
-    SOC: "#00ff41",
+    SOC: "#8b4513",
     PicoCTF: "#00ccff",
     "CTF Tips & Tricks": "#ff9900",
     Projects: "#cc00ff",
     Cryptography: "#00ccff",
     "Web Exploitation": "#ff4444",
-    "Log Analysis": "#00ff41",
-    SIEM: "#00ff41",
-    DFIR: "#00ff41",
-    "Threat Hunting": "#00ff41",
+    "Log Analysis": "#8b4513",
+    SIEM: "#8b4513",
+    DFIR: "#8b4513",
+    "Threat Hunting": "#8b4513",
   };
-  return colors[category] ?? "#00ff41";
+  return colors[category] ?? "#8b4513";
 }
 
 export const NAV_ITEMS = [
@@ -49,7 +49,7 @@ export const NAV_ITEMS = [
 
 export const CATEGORY_TREE = {
   SOC: {
-    color: "#00ff41",
+    color: "#8b4513",
     icon: "🛡️",
     description: "Security Operations Center learning path",
     subcategories: ["Log Analysis", "SIEM", "DFIR", "Threat Hunting"],

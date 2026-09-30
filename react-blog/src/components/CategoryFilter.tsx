@@ -14,8 +14,8 @@ export default function CategoryFilter({ categories, active }: Props) {
         href="/blog"
         className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-200 ${
           !active
-            ? "bg-[#00ff4115] border-[#00ff41] text-[#00ff41]"
-            : "border-[#1a2a1a] text-[#4a7c4a] hover:border-[#3a5c3a] hover:text-[#ccffcc]"
+            ? "bg-[#8b451315] border-[#8b4513] text-[#8b4513]"
+            : "border-[#e0e0e0] text-[#4a7c4a] hover:border-[#3a5c3a] hover:text-[#ccffcc]"
         }`}
       >
         All ({categories.reduce((s, c) => s + c.count, 0)})
@@ -30,7 +30,7 @@ export default function CategoryFilter({ categories, active }: Props) {
             className="px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-200"
             style={{
               color: isActive ? color : "#4a7c4a",
-              borderColor: isActive ? color + "88" : "#1a2a1a",
+              borderColor: isActive ? color + "88" : "#e0e0e0",
               backgroundColor: isActive ? color + "15" : "transparent",
             }}
           >

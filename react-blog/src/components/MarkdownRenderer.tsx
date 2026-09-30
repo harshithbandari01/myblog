@@ -13,7 +13,7 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 function resolveImageSrc(src?: string): string | undefined {
   if (!src) return undefined;
-  // Prefix root-relative paths (e.g. /images/foo.png → /h45h-g4l4xy.github.io/images/foo.png)
+  // Prefix root-relative paths (e.g. /images/foo.png → /myblog/images/foo.png)
   if (src.startsWith("/") && !src.startsWith("//")) {
     return `${BASE_PATH}${src}`;
   }

@@ -36,7 +36,7 @@ Example:
 Ciphertext = `HLOLELWRDLO`  
 Decryption = `HELLO_WORLD`  
 
-For detailed information: [Crypto Guide](https://bandarisgalaxy.github.io/h45h-g4l4xy.github.io/posts/crypto-guide/)
+For detailed information: [Crypto Guide](https://harshithbandari01.github.io/myblog/posts/crypto-guide/)
 
 ---
 

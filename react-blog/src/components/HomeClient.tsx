@@ -21,7 +21,7 @@ const CAT_META: Record<
     icon: "🛡️",
     desc: "Log Analysis, SIEM, DFIR, Threat Hunting",
     href: "/categories/soc",
-    color: "#00ff41",
+    color: "#8b4513",
   },
   PicoCTF: {
     icon: "🚩",
@@ -110,7 +110,7 @@ export default function HomeClient({
               >
                 <Link
                   href={meta.href}
-                  className="block border border-[var(--border)] rounded-lg p-5 bg-[var(--card)] hover:shadow-[0_0_20px_rgba(0,0,0,0.4)] transition-all h-full"
+                  className="block border border-[var(--border)] rounded-lg p-5 bg-[var(--card)] hover:shadow-md transition-all h-full"
                 >
                   <div className="text-3xl mb-3">{meta.icon}</div>
                   <h3

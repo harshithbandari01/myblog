@@ -30,10 +30,10 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group">
           <div className="relative">
-            <Shield className="w-7 h-7 text-[var(--neon)] group-hover:drop-shadow-[0_0_8px_var(--neon)] transition-all" />
+            <Shield className="w-7 h-7 text-[var(--neon)] group- transition-all" />
             <Terminal className="w-3 h-3 text-[var(--neon)] absolute -bottom-1 -right-1" />
           </div>
-          <span className="text-[var(--neon)] font-bold text-lg tracking-wider group-hover:drop-shadow-[0_0_8px_var(--neon)] transition-all">
+          <span className="text-[var(--neon)] font-bold text-lg tracking-wider group- transition-all">
             H45H_G4L4XY
           </span>
         </Link>
@@ -55,7 +55,7 @@ export default function Navbar() {
               >
                 {item.label}
                 {active && (
-                  <span className="absolute bottom-0 left-0 right-0 h-px bg-[var(--neon)] shadow-[0_0_8px_var(--neon)]" />
+                  <span className="absolute bottom-0 left-0 right-0 h-px bg-[var(--neon)] shadow-sm" />
                 )}
               </Link>
             );

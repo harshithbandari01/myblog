@@ -145,8 +145,8 @@ function HeroTyping() {
       <h1
         className="text-5xl md:text-7xl font-bold mb-2 tracking-tight"
         style={{
-          color: "#00ff41",
-          textShadow: "0 0 30px rgba(0,255,65,0.25)",
+          color: "#8b4513",
+          textShadow: "0 0 30px rgba(139,69,19,0.25)",
         }}
       >
         HARSHITH
@@ -161,7 +161,7 @@ function HeroTyping() {
         style={{ minHeight: "1.2em" }}
       >
         {text}
-        <span className="inline-block w-[3px] h-[0.8em] bg-[#00ff41] ml-[2px] align-middle animate-[blink_0.75s_step-end_infinite]" />
+        <span className="inline-block w-[3px] h-[0.8em] bg-[#8b4513] ml-[2px] align-middle animate-[blink_0.75s_step-end_infinite]" />
       </div>
     </>
   );
@@ -213,19 +213,19 @@ export default function HeroSection() {
             <div className="flex flex-wrap gap-3 mb-10">
               <Link
                 href="/blog"
-                className="px-5 py-2.5 rounded-lg bg-[#00ff41] text-black font-bold text-sm hover:bg-[#00cc33] transition-colors shadow-[0_0_15px_rgba(0,255,65,0.3)] hover:shadow-[0_0_25px_rgba(0,255,65,0.5)]"
+                className="px-5 py-2.5 rounded-lg bg-[#8b4513] text-white font-bold text-sm hover:bg-[#a0522d] transition-colors shadow-md hover:shadow-md"
               >
                 Read Blog
               </Link>
               <Link
                 href="/categories/picoctf"
-                className="px-5 py-2.5 rounded-lg border border-[#00ff41] text-[#00ff41] font-bold text-sm hover:bg-[#00ff4115] transition-colors"
+                className="px-5 py-2.5 rounded-lg border border-[#8b4513] text-[#8b4513] font-bold text-sm hover:bg-[#8b451315] transition-colors"
               >
                 CTF Writeups
               </Link>
               <Link
                 href="/about"
-                className="px-5 py-2.5 rounded-lg border border-[#1a2a1a] text-[#4a7c4a] font-bold text-sm hover:border-[#3a5c3a] hover:text-[#ccffcc] transition-colors"
+                className="px-5 py-2.5 rounded-lg border border-[#e0e0e0] text-[#4a7c4a] font-bold text-sm hover:border-[#3a5c3a] hover:text-[#ccffcc] transition-colors"
               >
                 About Me
               </Link>

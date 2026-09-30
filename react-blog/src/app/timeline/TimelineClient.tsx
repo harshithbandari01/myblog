@@ -28,7 +28,7 @@ function TimelineCard({
       transition={{ duration: 0.5, ease: "easeOut" }}
       whileHover={{ scale: 1.03 }}
       className="group relative rounded-xl border bg-[var(--card)] p-5 transition-all duration-300
-                 hover:border-[#00ff4133] hover:shadow-[0_0_24px_rgba(0,255,65,0.12)]
+                 hover:border-[#8b451333] hover:shadow-md
                  max-w-sm w-full"
       style={{ borderColor: "var(--border)" }}
     >
@@ -57,7 +57,7 @@ function TimelineCard({
 
       {/* Title */}
       <h3
-        className="font-bold text-base mb-2 leading-snug group-hover:text-[#00ff41] transition-colors line-clamp-2"
+        className="font-bold text-base mb-2 leading-snug group-hover:text-[#8b4513] transition-colors line-clamp-2"
         style={{ color: "var(--text)" }}
       >
         {post.title}
@@ -82,7 +82,7 @@ function TimelineCard({
         </span>
         <Link
           href={`/blog/${post.slug}`}
-          className="flex items-center gap-0.5 text-[#00ff41] hover:drop-shadow-[0_0_4px_#00ff41] transition-all"
+          className="flex items-center gap-0.5 text-[#8b4513] hover:drop-shadow-md transition-all"
           prefetch
         >
           Read <ChevronRight className="w-3 h-3" />
@@ -105,18 +105,18 @@ function SpineDot({ index }: { index: number }) {
       {/* Outer glow ring */}
       <div
         className="absolute w-8 h-8 rounded-full opacity-20 animate-pulse"
-        style={{ backgroundColor: "#00ff41" }}
+        style={{ backgroundColor: "#8b4513" }}
       />
       {/* Main dot */}
       <div
         className="relative w-5 h-5 rounded-full border-2 flex items-center justify-center z-10"
         style={{
-          borderColor: "#00ff41",
+          borderColor: "#8b4513",
           backgroundColor: "#050505",
-          boxShadow: "0 0 10px #00ff41, 0 0 20px rgba(0,255,65,0.3)",
+          boxShadow: "0 0 10px #8b4513, 0 0 20px rgba(139,69,19,0.3)",
         }}
       >
-        <span className="text-[8px] font-bold" style={{ color: "#00ff41" }}>
+        <span className="text-[8px] font-bold" style={{ color: "#8b4513" }}>
           {index + 1}
         </span>
       </div>
@@ -144,8 +144,8 @@ export default function TimelineClient({ posts }: Props) {
           <h1
             className="text-4xl md:text-5xl font-bold mb-4"
             style={{
-              color: "#00ff41",
-              textShadow: "0 0 30px rgba(0,255,65,0.3)",
+              color: "#8b4513",
+              textShadow: "0 0 30px rgba(139,69,19,0.3)",
             }}
           >
             Progress Timeline
@@ -166,7 +166,7 @@ export default function TimelineClient({ posts }: Props) {
               animate={{ width: "100%" }}
               transition={{ duration: 1.2, ease: "easeOut", delay: 0.4 }}
               className="h-full rounded-full"
-              style={{ background: "linear-gradient(90deg, #00ff41, #00ffaa)" }}
+              style={{ background: "linear-gradient(90deg, #8b4513, #00ffaa)" }}
             />
           </div>
         </motion.div>
@@ -180,8 +180,8 @@ export default function TimelineClient({ posts }: Props) {
             className="absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-px"
             style={{
               background:
-                "linear-gradient(to bottom, transparent 0%, #00ff41 8%, #00ff41 92%, transparent 100%)",
-              boxShadow: "0 0 8px rgba(0,255,65,0.4)",
+                "linear-gradient(to bottom, transparent 0%, #8b4513 8%, #8b4513 92%, transparent 100%)",
+              boxShadow: "0 0 8px rgba(139,69,19,0.4)",
             }}
           />
 
@@ -231,8 +231,8 @@ export default function TimelineClient({ posts }: Props) {
             className="absolute left-3 top-0 bottom-0 w-px"
             style={{
               background:
-                "linear-gradient(to bottom, transparent 0%, #00ff41 8%, #00ff41 92%, transparent 100%)",
-              boxShadow: "0 0 6px rgba(0,255,65,0.3)",
+                "linear-gradient(to bottom, transparent 0%, #8b4513 8%, #8b4513 92%, transparent 100%)",
+              boxShadow: "0 0 6px rgba(139,69,19,0.3)",
             }}
           />
 
@@ -247,9 +247,9 @@ export default function TimelineClient({ posts }: Props) {
                   transition={{ duration: 0.4 }}
                   className="absolute -left-[34px] top-3 w-4 h-4 rounded-full border-2 flex items-center justify-center"
                   style={{
-                    borderColor: "#00ff41",
+                    borderColor: "#8b4513",
                     backgroundColor: "#050505",
-                    boxShadow: "0 0 8px rgba(0,255,65,0.5)",
+                    boxShadow: "0 0 8px rgba(139,69,19,0.5)",
                   }}
                 />
                 <TimelineCard post={post} side="right" />

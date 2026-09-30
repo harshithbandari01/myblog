@@ -14,7 +14,7 @@ export default function CopyCodeButton({ code }: { code: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="absolute top-3 right-3 p-1.5 rounded border border-[#00ff4133] bg-black/50 text-[#4a7c4a] hover:text-[#00ff41] hover:border-[#00ff41] transition-all duration-200 opacity-0 group-hover:opacity-100"
+      className="absolute top-3 right-3 p-1.5 rounded border border-[#8b451333] bg-white/50 text-[#4a7c4a] hover:text-[#8b4513] hover:border-[#8b4513] transition-all duration-200 opacity-0 group-hover:opacity-100"
       title="Copy code"
     >
       {copied ? (

@@ -49,34 +49,31 @@ export default function AboutPage() {
     <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 py-24">
       {/* Header */}
       <div className="text-center mb-16">
-        <div className="w-24 h-24 rounded-full border-2 border-[#00ff41] mx-auto mb-6 flex items-center justify-center bg-[#111] shadow-[0_0_20px_rgba(0,255,65,0.2)]">
-          <Shield className="w-10 h-10 text-[#00ff41]" />
+        <div className="w-24 h-24 rounded-full border-2 border-[#8b4513] mx-auto mb-6 flex items-center justify-center bg-[#f9f9f9] shadow-md">
+          <Shield className="w-10 h-10 text-[#8b4513]" />
         </div>
-        <h1
-          className="text-4xl font-bold text-[#00ff41] mb-2"
-          style={{ textShadow: "0 0 20px rgba(0,255,65,0.3)" }}
-        >
+        <h1 className="text-4xl font-bold text-[#8b4513] mb-2">
           HARSHITH
         </h1>
-        <p className="text-[#ccffcc] text-xl mb-2">
-          alias <span className="text-[#00ff41]">H45H G4L4XY</span>
+        <p className="text-[#333333] text-xl mb-2">
+          alias <span className="text-[#8b4513]">H45H G4L4XY</span>
         </p>
-        <p className="text-[#4a7c4a]">
+        <p className="text-[#555555]">
           Cybersecurity Researcher | SOC Analyst | CTF Player
         </p>
       </div>
 
       {/* About text */}
-      <section className="mb-12 border border-[#1a2a1a] rounded-lg p-6 bg-[#111]">
-        <div className="flex items-center gap-2 mb-4 text-[#00ff41]">
+      <section className="mb-12 border border-[#e0e0e0] rounded-lg p-6 bg-[#f9f9f9]">
+        <div className="flex items-center gap-2 mb-4 text-[#8b4513]">
           <Terminal className="w-5 h-5" />
           <h2 className="text-lg font-bold">whoami</h2>
         </div>
-        <div className="space-y-4 text-[#ccffcc] leading-relaxed text-sm">
+        <div className="space-y-4 text-[#333333] leading-relaxed text-sm">
           <p>
-            Hey! I&apos;m <strong className="text-[#00ff41]">HARSHITH</strong>,
+            Hey! I&apos;m <strong className="text-[#8b4513]">HARSHITH</strong>,
             a cybersecurity enthusiast operating under the alias{" "}
-            <strong className="text-[#00ff41]">H45H G4L4XY</strong>. I&apos;m
+            <strong className="text-[#8b4513]">H45H G4L4XY</strong>. I&apos;m
             passionate about breaking things apart to understand how to protect
             them.
           </p>
@@ -94,7 +91,7 @@ export default function AboutPage() {
 
       {/* Skills */}
       <section className="mb-12">
-        <div className="flex items-center gap-2 mb-6 text-[#00ff41]">
+        <div className="flex items-center gap-2 mb-6 text-[#8b4513]">
           <Cpu className="w-5 h-5" />
           <h2 className="text-xl font-bold">Skills &amp; Tools</h2>
         </div>
@@ -102,16 +99,16 @@ export default function AboutPage() {
           {SKILLS.map(({ category, items }) => (
             <div
               key={category}
-              className="border border-[#1a2a1a] rounded-lg p-4 bg-[#111]"
+              className="border border-[#e0e0e0] rounded-lg p-4 bg-[#f9f9f9]"
             >
-              <h3 className="text-[#00ff41] text-sm font-semibold mb-3">
+              <h3 className="text-[#8b4513] text-sm font-semibold mb-3">
                 {category}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {items.map((item) => (
                   <span
                     key={item}
-                    className="text-xs px-2 py-1 rounded border border-[#1a2a1a] text-[#4a7c4a]"
+                    className="text-xs px-2 py-1 rounded border border-[#e0e0e0] text-[#555555]"
                   >
                     {item}
                   </span>
@@ -124,34 +121,34 @@ export default function AboutPage() {
 
       {/* Timeline */}
       <section className="mb-12">
-        <div className="flex items-center gap-2 mb-6 text-[#00ff41]">
+        <div className="flex items-center gap-2 mb-6 text-[#8b4513]">
           <BookOpen className="w-5 h-5" />
           <h2 className="text-xl font-bold">Timeline</h2>
         </div>
         <div className="space-y-3">
           {TIMELINE.map((item, i) => (
             <div key={i} className="flex gap-4 items-start">
-              <span className="text-[#00ff41] text-xs font-mono bg-[#00ff4115] border border-[#00ff4133] px-2 py-1 rounded whitespace-nowrap">
+              <span className="text-[#8b4513] text-xs font-mono bg-[#8b451315] border border-[#8b451333] px-2 py-1 rounded whitespace-nowrap">
                 {item.date}
               </span>
-              <p className="text-[#ccffcc] text-sm pt-1">{item.event}</p>
+              <p className="text-[#333333] text-sm pt-1">{item.event}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Contact */}
-      <section className="border border-[#00ff4133] rounded-lg p-6 bg-[#00ff4108] text-center">
-        <Zap className="w-8 h-8 text-[#00ff41] mx-auto mb-3" />
-        <h2 className="text-lg font-bold text-[#00ff41] mb-2">Get in Touch</h2>
-        <p className="text-[#4a7c4a] text-sm mb-4">
+      <section className="border border-[#8b451333] rounded-lg p-6 bg-[#8b451308] text-center">
+        <Zap className="w-8 h-8 text-[#8b4513] mx-auto mb-3" />
+        <h2 className="text-lg font-bold text-[#8b4513] mb-2">Get in Touch</h2>
+        <p className="text-[#555555] text-sm mb-4">
           Open to collaboration, CTF teams, and discussions.
         </p>
         <a
-          href="https://github.com/H45h-G4L4XY"
+          href="https://github.com/harshithbandari01"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[#00ff41] text-black font-bold text-sm hover:bg-[#00cc33] transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[#8b4513] text-white font-bold text-sm hover:bg-[#a0522d] transition-colors"
         >
           GitHub Profile
         </a>

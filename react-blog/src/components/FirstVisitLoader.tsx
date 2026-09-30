@@ -74,14 +74,14 @@ function FirstVisitLoader({ onDone }: Props) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: "easeInOut" }}
           className="fixed inset-0 z-[9999] flex items-center justify-center"
-          style={{ background: "#0a0a0a" }}
+          style={{ background: "#ffffff" }}
         >
           {/* Scanline overlay */}
           <div
             className="absolute inset-0 pointer-events-none opacity-[0.03]"
             style={{
               background:
-                "repeating-linear-gradient(0deg, transparent, transparent 3px, #000 3px, #000 4px)",
+                "repeating-linear-gradient(0deg, transparent, transparent 3px, #e0e0e0 3px, #e0e0e0 4px)",
             }}
           />
 
@@ -90,7 +90,7 @@ function FirstVisitLoader({ onDone }: Props) {
             {/* Title */}
             <p
               className="text-xs tracking-widest mb-2 uppercase"
-              style={{ color: "#00ff41", opacity: 0.6 }}
+              style={{ color: "#8b4513", opacity: 0.6 }}
             >
               root@h45h-g4l4xy ~ %
             </p>
@@ -98,9 +98,9 @@ function FirstVisitLoader({ onDone }: Props) {
             <h1
               className="text-2xl md:text-3xl font-bold tracking-widest mb-8 leading-tight"
               style={{
-                color: "#00ff41",
+                color: "#8b4513",
                 textShadow:
-                  "0 0 20px rgba(0,255,65,0.5), 0 0 40px rgba(0,255,65,0.2)",
+                  "0 0 20px rgba(139,69,19,0.5), 0 0 40px rgba(139,69,19,0.2)",
                 letterSpacing: "0.15em",
               }}
             >
@@ -112,14 +112,14 @@ function FirstVisitLoader({ onDone }: Props) {
             {/* Progress bar row */}
             <div
               className="text-sm tracking-wider"
-              style={{ color: "#00ff41" }}
+              style={{ color: "#8b4513" }}
             >
               <span style={{ opacity: 0.5 }}>[</span>
-              <span style={{ color: "#00ff41" }}>{bar}</span>
+              <span style={{ color: "#8b4513" }}>{bar}</span>
               <span style={{ opacity: 0.5 }}>]</span>
               <span
                 className="ml-3 tabular-nums"
-                style={{ color: "#00ff41", opacity: 0.8 }}
+                style={{ color: "#8b4513", opacity: 0.8 }}
               >
                 {progress}%
               </span>
@@ -132,7 +132,7 @@ function FirstVisitLoader({ onDone }: Props) {
                 height: 1,
                 width: "60%",
                 background:
-                  "linear-gradient(90deg, transparent, rgba(0,255,65,0.4), transparent)",
+                  "linear-gradient(90deg, transparent, rgba(139,69,19,0.4), transparent)",
               }}
             />
           </div>

@@ -49,9 +49,9 @@ export default function TerminalWidget() {
   }, []);
 
   return (
-    <div className="relative border border-[#00ff4133] rounded-lg bg-black/80 backdrop-blur-sm overflow-hidden shadow-[0_0_20px_rgba(0,255,65,0.1)] w-full max-w-xl">
+    <div className="relative border border-[#8b451333] rounded-lg bg-white/80 backdrop-blur-sm overflow-hidden shadow-md w-full max-w-xl">
       {/* Terminal bar */}
-      <div className="flex items-center gap-2 px-4 py-2 bg-[#111] border-b border-[#1a2a1a]">
+      <div className="flex items-center gap-2 px-4 py-2 bg-[#f9f9f9] border-b border-[#e0e0e0]">
         <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
         <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
         <div className="w-3 h-3 rounded-full bg-[#28c840]" />
@@ -68,14 +68,14 @@ export default function TerminalWidget() {
                 ? "text-[#ff4444]"
                 : line.text.includes("[INFO]")
                   ? "text-[#00ccff]"
-                  : "text-[#00ff41]"
+                  : "text-[#8b4513]"
             }
           >
             {line.text}
           </div>
         ))}
         {shownLines.length < TERMINAL_LINES.length && (
-          <span className="text-[#00ff41]">{cursor ? "█" : " "}</span>
+          <span className="text-[#8b4513]">{cursor ? "█" : " "}</span>
         )}
       </div>
 
@@ -84,7 +84,7 @@ export default function TerminalWidget() {
         className="absolute inset-0 pointer-events-none opacity-20"
         style={{
           background:
-            "repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.1) 3px, rgba(0,0,0,0.1) 4px)",
+            "repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.05) 3px, rgba(0,0,0,0.05) 4px)",
         }}
       />
     </div>

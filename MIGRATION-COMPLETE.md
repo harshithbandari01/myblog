@@ -46,7 +46,7 @@ Your repository has been successfully configured for GitHub Pages deployment wit
 ## 📁 Current Repository Structure (CLEANED!)
 
 ```
-h45h-g4l4xy.github.io/
+myblog/
 ├── react-blog/                          [✅ ACTIVE - Your Next.js blog]
 │   ├── _posts/                          [39 blog posts]
 │   ├── public/images/                   [Blog images]
@@ -74,7 +74,7 @@ h45h-g4l4xy.github.io/
 ### Step 1: Commit Your Changes
 
 ```bash
-cd /home/user/github/personal/h45h-g4l4xy.github.io
+cd /home/user/github/personal/myblog
 
 git add .
 git commit -m "Configure Next.js blog for GitHub Pages deployment"
@@ -97,7 +97,7 @@ git push origin main
 
 1. Go to **Actions** tab
 2. Watch the "Deploy React Blog to GitHub Pages" workflow run
-3. Your site will be live at: `https://h45h-g4l4xy.github.io/`
+3. Your site will be live at: `https://harshithbandari01.github.io/myblog/`
 
 ### Step 5: Old Jekyll Files ✅
 

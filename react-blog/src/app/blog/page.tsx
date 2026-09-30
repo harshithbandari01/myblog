@@ -17,7 +17,7 @@ export default function BlogPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-24">
       <div className="mb-10">
-        <h1 className="text-3xl font-bold text-[#00ff41] mb-2">
+        <h1 className="text-3xl font-bold text-[#8b4513] mb-2">
           <span className="text-[#4a7c4a]">&gt;</span> All Posts
         </h1>
         <p className="text-[#4a7c4a] text-sm">

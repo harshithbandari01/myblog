@@ -2,7 +2,7 @@
 
 A modern cybersecurity blog built with Next.js, React, and TypeScript. Features CTF writeups, tutorials, and security research.
 
-[![Deploy to GitHub Pages](https://github.com/h45h-g4l4xy/h45h-g4l4xy.github.io/actions/workflows/deploy-react.yml/badge.svg)](https://github.com/h45h-g4l4xy/h45h-g4l4xy.github.io/actions/workflows/deploy-react.yml)
+[![Deploy to GitHub Pages](https://github.com/harshithbandari01/myblog/actions/workflows/deploy-react.yml/badge.svg)](https://github.com/harshithbandari01/myblog/actions/workflows/deploy-react.yml)
 
 ## 🚀 Quick Start
 

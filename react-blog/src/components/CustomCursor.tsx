@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, memo } from "react";
 
-const NEON = "#00ff41";
+const NEON = "#8b4513";
 const NEON_DARK = "rgba(0,0,0,0.55)";
 
 // Uses refs + direct DOM manipulation so there are zero React re-renders

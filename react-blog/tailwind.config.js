@@ -9,15 +9,15 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'neon-green': '#4ade80',
-        'neon-green-dim': '#22c55e',
-        'neon-green-glow': 'rgba(74, 222, 128, 0.25)',
-        'cyber-dark': '#0d1110',
-        'cyber-darker': '#080a09',
-        'cyber-card': '#121814',
-        'cyber-border': '#1d2a20',
-        'cyber-text': '#dcfce7',
-        'cyber-muted': '#248c46' /* Brightened from #166534 */,
+        'neon-green': '#8b4513',
+        'neon-green-dim': '#a0522d',
+        'neon-green-glow': 'rgba(139, 69, 19, 0.25)',
+        'cyber-dark': '#ffffff',
+        'cyber-darker': '#f5f5f5',
+        'cyber-card': '#f9f9f9',
+        'cyber-border': '#e0e0e0',
+        'cyber-text': '#333333',
+        'cyber-muted': '#777777',
       },
       fontFamily: {
         mono: ['Roboto Mono', 'monospace'],
@@ -37,8 +37,8 @@ module.exports = {
           '100%': { transform: 'translateY(100vh)' },
         },
         glowPulse: {
-          '0%, 100%': { filter: 'drop-shadow(0 0 8px #4ade80)' },
-          '50%': { filter: 'drop-shadow(0 0 20px #4ade80)' },
+          '0%, 100%': { filter: 'drop-shadow(0 0 8px #8b4513)' },
+          '50%': { filter: 'drop-shadow(0 0 20px #8b4513)' },
         },
         typeCursor: {
           '0%, 100%': { opacity: '1' },
@@ -58,9 +58,9 @@ module.exports = {
         },
       },
       boxShadow: {
-        neon: '0 0 10px #4ade80, 0 0 20px #4ade80, 0 0 40px #4ade80',
-        'neon-sm': '0 0 5px #4ade80, 0 0 10px #4ade80',
-        'neon-subtle': '0 0 5px rgba(74, 222, 128, 0.3)',
+        neon: '0 0 10px #8b4513, 0 0 20px #8b4513, 0 0 40px #8b4513',
+        'neon-sm': '0 0 5px #8b4513, 0 0 10px #8b4513',
+        'neon-subtle': '0 0 5px rgba(139, 69, 19, 0.3)',
       },
       typography: {
         DEFAULT: {

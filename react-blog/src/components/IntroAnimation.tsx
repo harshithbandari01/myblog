@@ -115,7 +115,7 @@ export default function IntroAnimation({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: FADE_DURATION / 1000, ease: "easeInOut" }}
-          className="fixed inset-0 z-[9998] flex flex-col items-center justify-center bg-black overflow-hidden"
+          className="fixed inset-0 z-[9998] flex flex-col items-center justify-center bg-white overflow-hidden"
         >
           {/* Matrix rain background */}
           <MatrixRainBg />
@@ -130,9 +130,9 @@ export default function IntroAnimation({
           />
 
           {/* Terminal box */}
-          <div className="relative z-20 border border-[#00ff41] bg-black/90 p-8 md:p-12 rounded-lg shadow-[0_0_40px_#00ff4133] max-w-2xl w-full mx-4">
+          <div className="relative z-20 border border-[#8b4513] bg-white/90 p-8 md:p-12 rounded-lg shadow-md max-w-2xl w-full mx-4">
             {/* Title bar */}
-            <div className="flex items-center gap-2 mb-8 border-b border-[#1a2a1a] pb-4">
+            <div className="flex items-center gap-2 mb-8 border-b border-[#e0e0e0] pb-4">
               <div className="w-3 h-3 rounded-full bg-red-500" />
               <div className="w-3 h-3 rounded-full bg-yellow-500" />
               <div className="w-3 h-3 rounded-full bg-green-500" />
@@ -147,13 +147,13 @@ export default function IntroAnimation({
                 <div
                   className="text-5xl md:text-7xl font-bold leading-none"
                   style={{
-                    color: "#00ff41",
-                    textShadow: "0 0 20px #00ff4188",
+                    color: "#8b4513",
+                    textShadow: "0 0 20px #8b451388",
                   }}
                 >
                   {nameText}
                   {showNameCursor && (
-                    <span className="inline-block w-[3px] h-[0.85em] bg-[#00ff41] ml-[2px] align-middle animate-[blink_0.75s_step-end_infinite]" />
+                    <span className="inline-block w-[3px] h-[0.85em] bg-[#8b4513] ml-[2px] align-middle animate-[blink_0.75s_step-end_infinite]" />
                   )}
                 </div>
               )}
@@ -166,7 +166,7 @@ export default function IntroAnimation({
                   className="text-4xl md:text-6xl font-bold leading-none tracking-wider"
                   style={{
                     color: "#ffffff",
-                    textShadow: "0 0 12px rgba(255,255,255,0.3)",
+                    textShadow: "0 0 12px rgba(0,0,0,0.3)",
                   }}
                 >
                   {aliasText}
@@ -207,9 +207,9 @@ function MatrixRainBg() {
     const drops = Array(cols).fill(1);
 
     const draw = () => {
-      ctx.fillStyle = "rgba(0,0,0,0.05)";
+      ctx.fillStyle = "rgba(255,255,255,0.05)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#00ff41";
+      ctx.fillStyle = "#8b4513";
       ctx.font = `${fontSize}px monospace`;
       drops.forEach((y, i) => {
         const char = chars[Math.floor(Math.random() * chars.length)];

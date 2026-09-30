@@ -11,29 +11,29 @@
 ══════════════════════════════════════════════════════════════ */
 :root,
 html.dark {
-  --neon: #4ade80;
-  --neon-dim: #22c55e;
-  --neon-glow: rgba(74, 222, 128, 0.25);
-  --bg: #0d1110;
-  --bg-alt: #080a09;
-  --card: #121814;
-  --card-hover: #171d19;
-  --border: #1d2a20;
-  --border-glow: rgba(74, 222, 128, 0.15);
-  --text: #dcfce7;
-  --text-muted: #86efac;
-  --muted: #248c46; /* Brightened from #166534 */
-  --muted-dim: #1a6f37; /* Brightened from #14532d */
-  --code-bg: #050806;
-  --code-border: rgba(74, 222, 128, 0.35); /* Brightened alpha */
+  --neon: #8b4513;
+  --neon-dim: #a0522d;
+  --neon-glow: rgba(139, 69, 19, 0.25);
+  --bg: #ffffff;
+  --bg-alt: #f5f5f5;
+  --card: #f9f9f9;
+  --card-hover: #f0f0f0;
+  --border: #e0e0e0;
+  --border-glow: rgba(139, 69, 19, 0.15);
+  --text: #333333;
+  --text-muted: #666666;
+  --muted: #777777; /* Brightened from #166534 */
+  --muted-dim: #888888; /* Brightened from #14532d */
+  --code-bg: #f8f8f8;
+  --code-border: rgba(139, 69, 19, 0.35); /* Brightened alpha */
   /* Terminal-specific */
-  --term-bg: #050605;
-  --term-title-bg: #0b0f0b;
-  --term-border: #1d2a20;
-  --term-text: #86efac;
-  --term-cmd: #dcfce7;
-  --term-prompt: #4ade80;
-  --term-muted: #248c46; /* Brightened */
+  --term-bg: #ffffff;
+  --term-title-bg: #f0f0f0;
+  --term-border: #cccccc;
+  --term-text: #333333;
+  --term-cmd: #000000;
+  --term-prompt: #8b4513;
+  --term-muted: #666666; /* Brightened */
 }
 
 /* light theme removed — dark only */
@@ -114,9 +114,7 @@ body {
 
 .neon-border {
   border: 1px solid var(--neon);
-  box-shadow:
-    0 0 8px var(--neon-glow),
-    inset 0 0 8px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 }
 
 /* CRT scanline overlay (apply .crt to a container) */
@@ -169,7 +167,7 @@ pre {
   line-height: 1.75;
   /* Thin, subtle horizontal scrollbar — not a dominant thick bar */
   scrollbar-width: thin; /* Firefox */
-  scrollbar-color: rgba(74, 222, 128, 0.2) transparent;
+  scrollbar-color: rgba(139, 69, 19, 0.2) transparent;
 }
 
 /* Chrome/Edge: hairline scrollbar inside code blocks only */
@@ -181,11 +179,11 @@ pre::-webkit-scrollbar-track {
   background: transparent;
 }
 pre::-webkit-scrollbar-thumb {
-  background: rgba(74, 222, 128, 0.2);
+  background: rgba(139, 69, 19, 0.2);
   border-radius: 2px;
 }
 pre::-webkit-scrollbar-thumb:hover {
-  background: rgba(74, 222, 128, 0.45);
+  background: rgba(139, 69, 19, 0.45);
 }
 
 pre:hover .copy-btn {
@@ -220,7 +218,7 @@ code {
    • Generous line-height (1.85) and max-width (70ch) for optimal reading.
 ══════════════════════════════════════════════════════════════ */
 .prose {
-  color: #e2e8e2; /* near-white body text — comfortable to read */
+  color: #333333; /* near-white body text — comfortable to read */
   max-width: 70ch;
   line-height: 1.85;
   font-size: 1rem;
@@ -237,7 +235,7 @@ code {
   margin-bottom: 1rem;
   line-height: 1.25;
   letter-spacing: 0.04em;
-  text-shadow: 0 0 20px rgba(74, 222, 128, 0.2);
+  text-shadow: none;
 }
 
 /* H2 — section heading: neon green, bottom rule */
@@ -250,14 +248,14 @@ code {
   margin-bottom: 0.8rem;
   line-height: 1.3;
   letter-spacing: 0.03em;
-  border-bottom: 1px solid rgba(74, 222, 128, 0.15);
+  border-bottom: 1px solid rgba(139, 69, 19, 0.15);
   padding-bottom: 0.45rem;
 }
 
 /* H3 — sub-section: soft sage — readable hierarchy, no eye strain */
 .prose h3 {
   font-size: 1.2rem;
-  color: #a8c5a8;
+  color: #5c3a21;
   font-family: 'Roboto Mono', monospace;
   font-weight: 600;
   margin-top: 2rem;
@@ -269,7 +267,7 @@ code {
 /* H4 — minor heading: muted, clearly subordinate */
 .prose h4 {
   font-size: 1.05rem;
-  color: #8aaa8a;
+  color: #7a5230;
   font-family: 'Roboto Mono', monospace;
   font-weight: 600;
   margin-top: 1.6rem;
@@ -281,7 +279,7 @@ code {
 .prose h5,
 .prose h6 {
   font-size: 0.95rem;
-  color: #6a8a6a;
+  color: #8b4513;
   font-family: 'Roboto Mono', monospace;
   font-weight: 600;
   margin-top: 1.4rem;
@@ -291,7 +289,7 @@ code {
 /* Paragraph — readable near-white, good breathing room */
 .prose p {
   margin-bottom: 1.4rem;
-  color: #e2e8e2;
+  color: #333333;
 }
 
 /* Links — neon green so they stand out from body text */
@@ -299,21 +297,21 @@ code {
   color: var(--neon);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(74, 222, 128, 0.4);
+  text-decoration-color: rgba(139, 69, 19, 0.4);
   transition:
-    text-shadow 0.2s,
+    
     text-decoration-color 0.2s;
 }
 .prose a:hover {
-  text-shadow: 0 0 8px var(--neon);
+  text-shadow: none;
   text-decoration-color: var(--neon);
 }
 
 /* Bold — warm amber highlight: stands out, not harsh */
 .prose strong {
-  color: #ffd080;
+  color: #8b4513;
   font-weight: 700;
-  background: rgba(255, 208, 128, 0.08);
+  background: rgba(139, 69, 19, 0.08);
   padding: 0.05em 0.3em;
   border-radius: 3px;
   -webkit-box-decoration-break: clone;
@@ -322,22 +320,22 @@ code {
 
 /* Italic — slightly dimmed for subtle emphasis */
 .prose em {
-  color: #c5d8c5;
+  color: #555555;
   font-style: italic;
 }
 
 /* Blockquote — soft left glow, subtle tinted background */
 .prose blockquote {
-  border-left: 3px solid rgba(74, 222, 128, 0.5);
+  border-left: 3px solid rgba(139, 69, 19, 0.5);
   padding: 0.75rem 1.1rem;
   margin: 1.75rem 0;
-  color: #a8c5a8;
+  color: #5c3a21;
   font-style: italic;
-  background: rgba(74, 222, 128, 0.04);
+  background: rgba(139, 69, 19, 0.04);
   border-radius: 0 6px 6px 0;
 }
 .prose blockquote p {
-  color: #a8c5a8;
+  color: #5c3a21;
   margin-bottom: 0;
 }
 
@@ -346,7 +344,7 @@ code {
 .prose ol {
   padding-left: 1.6rem;
   margin-bottom: 1.4rem;
-  color: #e2e8e2;
+  color: #333333;
 }
 .prose ul {
   list-style-type: disc;
@@ -376,11 +374,11 @@ code {
 
 /* Inline code — neon tint, subtle pill background */
 .prose :not(pre) > code {
-  background: rgba(74, 222, 128, 0.08);
-  border: 1px solid rgba(74, 222, 128, 0.2);
+  background: rgba(139, 69, 19, 0.08);
+  border: 1px solid rgba(139, 69, 19, 0.2);
   border-radius: 4px;
   padding: 0.12em 0.45em;
-  color: #7fffad;
+  color: #8b4513;
   font-size: 0.875em;
   font-family: 'Roboto Mono', monospace;
 }
@@ -396,26 +394,26 @@ code {
   border-radius: 8px;
 }
 .prose th {
-  background: rgba(74, 222, 128, 0.07);
-  color: #a8e6b8;
+  background: rgba(139, 69, 19, 0.07);
+  color: #8b4513;
   padding: 0.65rem 0.9rem;
-  border: 1px solid rgba(74, 222, 128, 0.15);
+  border: 1px solid rgba(139, 69, 19, 0.15);
   text-align: left;
   font-weight: 600;
   white-space: nowrap;
 }
 .prose td {
   padding: 0.6rem 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  color: #dce8dc;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  color: #333333;
   vertical-align: top;
   line-height: 1.6;
 }
 .prose tr:nth-child(even) td {
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(0, 0, 0, 0.025);
 }
 .prose tr:hover td {
-  background: rgba(74, 222, 128, 0.03);
+  background: rgba(139, 69, 19, 0.03);
   transition: background 0.15s;
 }
 
@@ -431,7 +429,7 @@ code {
 /* Divider */
 .prose hr {
   border: none;
-  border-top: 1px solid rgba(74, 222, 128, 0.12);
+  border-top: 1px solid rgba(139, 69, 19, 0.12);
   margin: 2.75rem 0;
 }
 
@@ -535,12 +533,12 @@ html[data-first-visit] [data-page-content] {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(74, 222, 128, 0.6) 40%,
-    rgba(0, 204, 255, 0.8) 50%,
-    rgba(74, 222, 128, 0.6) 60%,
+    rgba(139, 69, 19, 0.6) 40%,
+    rgba(160, 82, 45, 0.8) 50%,
+    rgba(139, 69, 19, 0.6) 60%,
     transparent 100%
   );
-  box-shadow: 0 0 12px rgba(74, 222, 128, 0.5);
+  box-shadow: none;
   animation: scanDown 2.4s linear infinite;
   will-change: transform;
 }

@@ -20,7 +20,7 @@ function BlogCard({ post, index = 0 }: BlogCardProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.05, duration: 0.4 }}
-      className="group relative bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-hidden hover:border-[var(--neon)]/30 transition-all duration-300 hover:shadow-[0_0_20px_var(--neon-glow)]"
+      className="group relative bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-hidden hover:border-[var(--neon)]/30 transition-all duration-300 hover:shadow-lg"
     >
       {/* Top accent bar */}
       <div
@@ -76,7 +76,7 @@ function BlogCard({ post, index = 0 }: BlogCardProps) {
           </div>
           <Link
             href={`/blog/${post.slug}`}
-            className="flex items-center gap-1 text-[var(--neon)] hover:drop-shadow-[0_0_4px_var(--neon)] transition-all"
+            className="flex items-center gap-1 text-[var(--neon)]  transition-all"
           >
             Read <ChevronRight className="w-3 h-3" />
           </Link>

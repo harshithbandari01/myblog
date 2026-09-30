@@ -25,9 +25,9 @@ export default function MatrixRain({ opacity = 0.07 }: { opacity?: number }) {
     const draw = () => {
       cols = Math.floor(canvas.width / fontSize);
       if (drops.length !== cols) drops = Array(cols).fill(1);
-      ctx.fillStyle = "rgba(0,0,0,0.04)";
+      ctx.fillStyle = "rgba(255,255,255,0.04)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#00ff41";
+      ctx.fillStyle = "#8b4513";
       ctx.font = `${fontSize}px Roboto Mono`;
       ctx.globalAlpha = 0.6;
       drops.forEach((y, i) => {
