@@ -2,19 +2,18 @@
 import { useState, useEffect, useRef, useCallback, KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 
-// ── Boot sequence (each line has its own color) ────────────────────────────
+// ── Boot sequence ──────────────────────────────────────────────────────────
 interface BootLine {
   text: string;
   color: string;
 }
 const BOOT_LINES: BootLine[] = [
-  { text: "Booting H45H G4L4XY cyber lab...", color: "#a0522d" },
-  { text: "Initializing terminal...", color: "#8b4513" },
-  { text: "Loading cybersecurity tools...", color: "#8b4513" },
-  { text: "Practicing packet analysis...", color: "#a0522d" },
-  { text: "Solving CTF challenges...", color: "#8b4513" },
-  { text: "Writing security blogs...", color: "#a0522d" },
-  { text: "Learning never stops.", color: "#8b4513" },
+  { text: "Booting H45H G4L4XY security lab...", color: "#a0522d" },
+  { text: "Initializing cyber terminal...", color: "#8b4513" },
+  { text: "Mounting knowledge base /_posts...", color: "#8b4513" },
+  { text: "Loading SOC & CTF writeup indices...", color: "#a0522d" },
+  { text: "Verifying integrity: 39+ articles active.", color: "#8b4513" },
+  { text: "Ready. Knowledge sharing never stops.", color: "#8b4513" },
 ];
 
 // ── Static command registry ────────────────────────────────────────────────
@@ -22,60 +21,75 @@ type CmdFn = (args: string[]) => string[];
 
 const COMMANDS: Record<string, CmdFn> = {
   help: () => [
-    "┌──────────────────────────────────────────────┐",
-    "│            Available Commands                 │",
-    "├──────────────────────────────────────────────┤",
-    "│  help      — show this help message           │",
-    "│  ls        — list directory contents          │",
-    "│  pwd       — print working directory          │",
-    "│  whoami    — display current user info        │",
-    "│  about     — about H45H G4L4XY                │",
-    "│  skills    — list skills & tools              │",
-    "│  contact   — show contact information         │",
-    "│  timeline  — view cybersecurity journey       │",
-    "│  echo      — repeat text back                 │",
-    "│  clear     — clear the terminal               │",
-    "└──────────────────────────────────────────────┘",
+    "┌──────────────────────────────────────────────────┐",
+    "│               H45H G4L4XY Terminal               │",
+    "├──────────────────────────────────────────────────┤",
+    "│  help        — show this command guide           │",
+    "│  ls          — list blog sections & directories  │",
+    "│  whoami      — publication identity              │",
+    "│  about       — about the cybersecurity blog      │",
+    "│  blog        — open all articles (/blog)         │",
+    "│  posts       — view article highlights           │",
+    "│  categories  — browse topic taxonomy             │",
+    "│  tags        — explore technical tags            │",
+    "│  latest      — show recently published writeups  │",
+    "│  search <q>  — search articles by keyword        │",
+    "│  clear       — clear the terminal screen         │",
+    "└──────────────────────────────────────────────────┘",
   ],
   ls: () => [
-    "drwxr-xr-x  blogs/",
-    "drwxr-xr-x  ctf_writeups/",
-    "drwxr-xr-x  soc_learning/",
-    "drwxr-xr-x  projects/",
-    "-rw-r--r--  notes.txt",
-    "-rw-r--r--  README.md",
+    "drwxr-xr-x  soc/           (SIEM, DFIR, Log Analysis)",
+    "drwxr-xr-x  picoctf/       (Web, Crypto, Stego writeups)",
+    "drwxr-xr-x  ctf-tips/      (Challenge methodologies)",
+    "drwxr-xr-x  projects/      (Security lab experiments)",
+    "-rw-r--r--  all-posts.md   (39+ technical articles)",
+    "-rw-r--r--  README.md      (H45H G4L4XY Knowledge Base)",
   ],
-  pwd: () => ["/home/h45h_g4l4xy/cyber_lab"],
+  pwd: () => ["/home/h45h_g4l4xy/knowledge_base"],
   whoami: () => [
-    "Cybersecurity student | SOC learner | CTF player",
-    "Alias: H45H G4L4XY",
+    "Author      : Harshith Bandari",
+    "Publication : Cybersecurity & Technical Blog (H45H G4L4XY)",
+    "Focus Areas : Web Application Security, Network Analysis, Cryptography, SOC Concepts",
+    "URL         : https://harshithbandari01.github.io/myblog",
   ],
   about: () => [
-    "Hi, I'm Harshith (H45H G4L4XY)",
-    "I document my cybersecurity learning journey through",
-    "blogs and CTF writeups.",
+    "H45H G4L4XY is an open-access technical blog documenting",
+    "cybersecurity research, reproducible labs, and CTF challenge",
+    "solutions.",
     "",
-    "Focus areas:",
-    "  \u2022 SOC Operations & Log Analysis",
-    "  \u2022 CTF Competitions (PicoCTF)",
-    "  \u2022 Security Research & Projects",
+    "Core Pillars:",
+    "  \u2022 SOC Operations & Log Analysis (SIEM, DFIR)",
+    "  \u2022 CTF Writeups (PicoCTF, Web, Cryptography)",
+    "  \u2022 Linux & System Hardening",
+    "  \u2022 Computer Networking & Packet Inspection",
+    "",
+    'Type "blog" to view all articles or "categories" to explore topics.',
   ],
-  skills: () => [
-    "Technical Skills:",
-    "  \u2022 Linux & Bash scripting",
-    "  \u2022 Networking & TCP/IP",
-    "  \u2022 Burp Suite / Web exploitation",
-    "  \u2022 Nmap / Wireshark",
-    "  \u2022 SQL Injection",
-    "  \u2022 Cryptography",
-    "  \u2022 CTF problem solving",
-    "  \u2022 SIEM & log analysis",
+  posts: () => [
+    "Published Writeup Highlights:",
+    "  \u2022 Bookmarklet (PicoCTF / Web Exploitation)",
+    "  \u2022 Cookie-Monster (PicoCTF / Web Exploitation)",
+    "  \u2022 Insp3ct0r (PicoCTF / Web Exploitation)",
+    "  \u2022 Mod 26 (PicoCTF / Cryptography)",
+    "  \u2022 13 (PicoCTF / Cryptography)",
+    "  \u2022 SOC Log Analysis with Splunk & ELK",
+    "",
+    'Type "blog" to open the complete catalog of 39+ articles.',
   ],
-  contact: () => [
-    "GitHub  : https://github.com/harshithbandari01",
-    "LinkedIn: (placeholder)",
-    "Blog    : https://harshithbandari01.github.io/myblog",
+  latest: () => [
+    "Latest Published Writeups:",
+    "  1. Bookmarklet — PicoCTF JavaScript execution walkthrough",
+    "  2. Cookie-Monster — Base64 cookie manipulation & decoding",
+    "  3. Insp3ct0r — Multi-file source code inspection",
+    "",
+    'Type "blog" to read all posts.',
   ],
+  search: (args) => {
+    if (!args.length) {
+      return ['Usage: search <keyword>', 'Example: search wireshark'];
+    }
+    return [`Searching articles for "${args.join(" ")}"...`];
+  },
   echo: (args) => [args.join(" ") || ""],
   clear: () => ["__CLEAR__"],
 };
@@ -118,12 +132,11 @@ export default function InteractiveTerminal() {
     return () => clearInterval(id);
   }, []);
 
-  // ── Boot sequence — starts once the component mounts ─────────────────────
+  // ── Boot sequence ────────────────────────────────────────────────────────
   useEffect(() => {
     if (bootStarted.current) return;
     bootStarted.current = true;
 
-    // Reset in case of a React StrictMode fake-unmount/remount cycle
     setLines([]);
     setInteractive(false);
 
@@ -131,7 +144,7 @@ export default function InteractiveTerminal() {
     let delay = 0;
 
     BOOT_LINES.forEach((line, i) => {
-      delay += i === 0 ? 0 : 350; // 350 ms between lines
+      delay += i === 0 ? 0 : 320;
       const d = delay;
       timers.push(
         setTimeout(() => {
@@ -140,80 +153,35 @@ export default function InteractiveTerminal() {
       );
     });
 
-    // After last line: wait 1 500 ms → clear → welcome
-    const clearDelay = delay + 1500;
+    const clearDelay = delay + 1200;
     timers.push(
       setTimeout(() => {
         setLines([
-          mkLine("welcome", "type help to see all available commands"),
+          mkLine("welcome", 'H45H G4L4XY Terminal ready. Type "help" to see commands.'),
         ]);
         setInteractive(true);
       }, clearDelay),
     );
 
     return () => {
-      // Reset ref so a real remount (after StrictMode fake-unmount) runs correctly
       bootStarted.current = false;
       timers.forEach(clearTimeout);
     };
   }, []);
 
-  // ── Auto-scroll inside terminal box only (not the page) ───────────────────
+  // ── Auto-scroll inside terminal box only ──────────────────────────────────
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [lines, interactive]);
 
-  // ── Mobile keyboard handling — keep terminal visible ──────────────────────
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const vv = window.visualViewport;
-    if (!vv) return;
-
-    let prevHeight = vv.height;
-
-    const handleResize = () => {
-      const heightDiff = prevHeight - vv.height;
-      // Keyboard opened if viewport shrank significantly (>150px)
-      if (heightDiff > 150 && containerRef.current && scrollRef.current) {
-        containerRef.current.scrollIntoView({
-          behavior: "smooth",
-          block: "center",
-        });
-        scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-      }
-      prevHeight = vv.height;
-    };
-
-    vv.addEventListener("resize", handleResize);
-    return () => vv.removeEventListener("resize", handleResize);
-  }, []);
-
-  // Focus input — allow natural scroll on touch devices so keyboard can push terminal into view
+  // Focus input
   const focusInput = useCallback(() => {
     const isTouchDevice =
-      "ontouchstart" in window || navigator.maxTouchPoints > 0;
+      typeof window !== "undefined" &&
+      ("ontouchstart" in window || navigator.maxTouchPoints > 0);
     inputRef.current?.focus({ preventScroll: !isTouchDevice });
-  }, []);
-
-  // ── Scroll terminal into view when input focused on mobile ────────────────
-  const handleInputFocus = useCallback(() => {
-    if (typeof window === "undefined") return;
-    const isTouchDevice =
-      "ontouchstart" in window || navigator.maxTouchPoints > 0;
-    if (isTouchDevice && containerRef.current) {
-      // Delay to let keyboard start opening, then scroll
-      setTimeout(() => {
-        containerRef.current?.scrollIntoView({
-          behavior: "smooth",
-          block: "center",
-        });
-        if (scrollRef.current) {
-          scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-        }
-      }, 300);
-    }
   }, []);
 
   // ── Process command ───────────────────────────────────────────────────────
@@ -229,14 +197,45 @@ export default function InteractiveTerminal() {
       const [cmd, ...args] = trimmed.split(/\s+/);
       const lower = cmd.toLowerCase();
 
-      // ── Special: timeline navigates the page ──
-      if (lower === "timeline") {
+      // Navigation commands
+      if (lower === "blog") {
         setLines((prev) => [
           ...prev,
-          mkLine("output", "Opening cybersecurity timeline..."),
+          mkLine("output", "Navigating to /blog (All Articles)..."),
           mkLine("output", ""),
         ]);
-        setTimeout(() => router.push("/timeline"), 600);
+        setTimeout(() => router.push("/blog"), 500);
+        return;
+      }
+
+      if (lower === "categories") {
+        setLines((prev) => [
+          ...prev,
+          mkLine("output", "Opening /categories (Topic Taxonomy)..."),
+          mkLine("output", ""),
+        ]);
+        setTimeout(() => router.push("/categories"), 500);
+        return;
+      }
+
+      if (lower === "tags") {
+        setLines((prev) => [
+          ...prev,
+          mkLine("output", "Opening /tags (Tag Index)..."),
+          mkLine("output", ""),
+        ]);
+        setTimeout(() => router.push("/tags"), 500);
+        return;
+      }
+
+      if (lower === "search" && args.length > 0) {
+        const q = args.join(" ");
+        setLines((prev) => [
+          ...prev,
+          mkLine("output", `Searching for "${q}" on /blog...`),
+          mkLine("output", ""),
+        ]);
+        setTimeout(() => router.push(`/blog?q=${encodeURIComponent(q)}`), 500);
         return;
       }
 
@@ -244,7 +243,7 @@ export default function InteractiveTerminal() {
       if (!fn) {
         setLines((prev) => [
           ...prev,
-          mkLine("error", `${cmd}: command not found. Type "help".`),
+          mkLine("error", `${cmd}: command not found. Type "help" for available commands.`),
         ]);
         return;
       }
@@ -294,9 +293,9 @@ export default function InteractiveTerminal() {
     if (line.kind === "command") {
       return (
         <div key={line.id} className="leading-relaxed">
-          <span style={{ color: "#8b4513" }} className="select-none">
-            h45h@cyberlab:~${" "}
-          </span>
+          <span style={{ color: "#8b4513" }} className="select-none font-semibold">
+            h45h@blog:~$
+          </span>{" "}
           <span style={{ color: "var(--text)" }}>{line.text}</span>
         </div>
       );
@@ -328,7 +327,7 @@ export default function InteractiveTerminal() {
         <div
           key={line.id}
           className="leading-relaxed"
-          style={{ color: "#cc0000" }}
+          style={{ color: "#b91c1c" }}
         >
           {line.text}
         </div>
@@ -364,18 +363,18 @@ export default function InteractiveTerminal() {
         className="flex items-center gap-2 px-4 py-2 flex-shrink-0"
         style={{ background: "var(--bg-alt)", borderBottom: "1px solid rgba(139,69,19,0.2)" }}
       >
-        <div className="w-3 h-3 rounded-full bg-[#ff5f57] shadow-md" />
-        <div className="w-3 h-3 rounded-full bg-[#febc2e] shadow-md" />
-        <div className="w-3 h-3 rounded-full bg-[#28c840] shadow-md" />
+        <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
+        <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
+        <div className="w-3 h-3 rounded-full bg-[#28c840]" />
         <span
-          className="ml-3 text-xs tracking-wide"
+          className="ml-3 text-xs tracking-wide font-medium"
           style={{ color: "#8b4513" }}
         >
-          h45h@cyberlab — bash
+          h45h@blog — bash
         </span>
         <span
           className="ml-auto text-[10px]"
-          style={{ color: "#8b4513", opacity: 0.5 }}
+          style={{ color: "#8b4513", opacity: 0.6 }}
         >
           {interactive ? "INTERACTIVE" : "BOOTING..."}
         </span>
@@ -400,33 +399,32 @@ export default function InteractiveTerminal() {
         {/* Interactive prompt row */}
         {interactive && (
           <div className="flex items-center mt-1">
-            {/* prompt + typed text + cursor — all inline, cursor hugs the text */}
             <div
               className="flex items-start flex-1 min-w-0 flex-wrap"
               style={{ wordBreak: "break-word", overflowWrap: "break-word" }}
             >
               <span
-                className="flex-shrink-0 select-none whitespace-nowrap"
+                className="flex-shrink-0 select-none whitespace-nowrap font-semibold"
                 style={{ color: "#8b4513" }}
               >
-                h45h@cyberlab:~${" "}
-              </span>
+                h45h@blog:~$
+              </span>{" "}
               <span
-                className="whitespace-pre-wrap break-all"
+                className="whitespace-pre-wrap break-all ml-1.5"
                 style={{ color: "var(--text)" }}
               >
                 {inputVal}
               </span>
               <span
-                className="flex-shrink-0 select-none"
+                className="flex-shrink-0 select-none ml-0.5"
                 style={{ opacity: cursorBlink ? 1 : 0, color: "#8b4513" }}
               >
                 &#x2588;
               </span>
             </div>
-            {/* Mobile run button — always on the right */}
+            {/* Mobile run button */}
             <button
-              className="md:hidden flex-shrink-0 ml-2 px-2 py-0.5 rounded text-xs font-bold select-none"
+              className="md:hidden flex-shrink-0 ml-2 px-2.5 py-1 rounded text-xs font-bold select-none"
               style={{
                 color: "#8b4513",
                 border: "1px solid #8b451355",
@@ -455,9 +453,7 @@ export default function InteractiveTerminal() {
         )}
       </div>
 
-      {/* Hidden input — positioned absolutely inside the terminal so mobile
-          browsers can scroll to it when the keyboard opens. Full width keeps
-          natural cursor position (zero-size breaks some browsers). */}
+      {/* Hidden input for keyboard interaction */}
       {interactive && (
         <form
           onSubmit={(e) => {
@@ -481,13 +477,12 @@ export default function InteractiveTerminal() {
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
             onKeyDown={onKeyDown}
-            onFocus={handleInputFocus}
             autoComplete="off"
             autoCorrect="off"
             autoCapitalize="off"
             spellCheck={false}
             enterKeyHint="send"
-            aria-label="Terminal input"
+            aria-label="Terminal command input"
             style={{ fontSize: "16px", width: "100%" }}
           />
         </form>

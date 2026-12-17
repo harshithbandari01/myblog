@@ -3,9 +3,15 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Terminal, Shield } from "lucide-react";
-import ThemeToggle from "./ThemeToggle";
+import { Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/utils";
+import ProfileAvatar from "@/components/ProfileAvatar";
+
+function isNavActive(pathname: string | null, href: string): boolean {
+  if (!pathname) return false;
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -14,62 +20,84 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         scrolled
-          ? "bg-[var(--bg)]/90 backdrop-blur-md border-b border-[var(--border)]"
-          : "bg-transparent"
+          ? "bg-white/95 backdrop-blur-md border-b border-[#e2ddd6] shadow-[0_1px_4px_rgba(0,0,0,0.03)]"
+          : "bg-white/85 backdrop-blur-sm border-b border-[#ece7e1]"
       }`}
     >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="relative">
-            <Shield className="w-7 h-7 text-[var(--neon)] group- transition-all" />
-            <Terminal className="w-3 h-3 text-[var(--neon)] absolute -bottom-1 -right-1" />
+      <nav
+        aria-label="Primary navigation"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+      >
+        {/* Logo / Author Identity — clicking opens About profile page */}
+        <Link
+          href="/about"
+          aria-label="About Harshith Bandari"
+          title="About Harshith Bandari"
+          className="flex items-center gap-3 group"
+        >
+          <ProfileAvatar
+            size="md"
+            className="group-hover:border-[#8b4513] transition-colors"
+          />
+          <div className="flex flex-col">
+            <span className="text-[#222222] font-bold text-[13px] tracking-tight font-mono group-hover:text-[#8b4513] transition-colors leading-tight">
+              HARSHITH BANDARI
+            </span>
+            <span className="text-[10px] text-[#777777] font-mono tracking-wide -mt-0.5">
+              cybersecurity blog
+            </span>
           </div>
-          <span className="text-[var(--neon)] font-bold text-lg tracking-wider group- transition-all">
-            H45H_G4L4XY
-          </span>
         </Link>
 
-        {/* Desktop Nav */}
+        {/* Desktop Nav — clean editorial links with smooth sliding indicator */}
         <div className="hidden md:flex items-center gap-1">
           {NAV_ITEMS.map((item) => {
-            const active =
-              pathname === item.href || pathname.startsWith(item.href + "/");
+            const active = isNavActive(pathname, item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`px-3 py-2 rounded text-sm font-medium transition-all duration-200 relative group ${
+                className={`relative px-3.5 py-2 rounded-md text-[13px] font-mono font-medium transition-colors duration-150 ${
                   active
-                    ? "text-[var(--neon)] bg-[var(--neon)]/10"
-                    : "text-[var(--muted)] hover:text-[var(--neon)] hover:bg-[var(--neon)]/5"
+                    ? "text-[#8b4513]"
+                    : "text-[#555555] hover:text-[#8b4513] hover:bg-[#faf8f5]"
                 }`}
               >
-                {item.label}
                 {active && (
-                  <span className="absolute bottom-0 left-0 right-0 h-px bg-[var(--neon)] shadow-sm" />
+                  <motion.span
+                    layoutId="navbar-active-bg"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-md bg-[#8b4513]/[0.06] border border-[#8b4513]/15 z-0"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+                {active && (
+                  <motion.span
+                    layoutId="navbar-active-line"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="absolute left-3 right-3 bottom-1 h-[2px] rounded-full bg-[#8b4513] z-10"
+                  />
                 )}
               </Link>
             );
           })}
-          <ThemeToggle />
         </div>
 
         {/* Mobile hamburger */}
-        <div className="md:hidden flex items-center gap-3">
-          <ThemeToggle />
+        <div className="md:hidden flex items-center gap-2">
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="text-[var(--neon)] p-3 rounded hover:bg-[var(--neon)]/10 active:bg-[var(--neon)]/20 transition-colors touch-manipulation"
+            className="p-2 rounded-md border border-[#e2ddd6] bg-[#faf8f5] text-[#8b4513] hover:bg-[#f5efe9] transition-colors touch-manipulation"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
           >
             {menuOpen ? (
               <X className="w-5 h-5" />
@@ -86,28 +114,30 @@ export default function Navbar() {
         {menuOpen && (
           <motion.div
             key="mobile-menu"
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-            className="md:hidden border-b border-[var(--border)] backdrop-blur-lg"
-            style={{ background: "rgba(255,255,255,0.96)" }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.16, ease: "easeOut" }}
+            className="md:hidden border-b border-[#e2ddd6] bg-white/95 backdrop-blur-lg shadow-sm"
           >
-            <div className="px-4 py-4 space-y-1">
-              {NAV_ITEMS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className={`block px-4 py-3 rounded text-sm transition-colors touch-manipulation ${
-                    pathname === item.href
-                      ? "text-[var(--neon)] bg-[var(--neon)]/10"
-                      : "text-[var(--muted)] hover:text-[var(--neon)] hover:bg-[var(--neon)]/5"
-                  }`}
-                >
-                  &gt; {item.label}
-                </Link>
-              ))}
+            <div className="px-4 py-3 space-y-1">
+              {NAV_ITEMS.map((item) => {
+                const active = isNavActive(pathname, item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={`block px-3.5 py-2.5 rounded-md text-xs font-mono transition-colors touch-manipulation border-l-2 ${
+                      active
+                        ? "border-[#8b4513] text-[#8b4513] font-semibold bg-[#8b4513]/[0.06]"
+                        : "border-transparent text-[#555555] hover:text-[#8b4513] hover:bg-[#faf8f5]"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
             </div>
           </motion.div>
         )}

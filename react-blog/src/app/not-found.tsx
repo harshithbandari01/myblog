@@ -15,12 +15,20 @@ export default function NotFound() {
             <span className="animate-[blink_1s_step-end_infinite]">█</span>
           </p>
         </div>
-        <Link
-          href="/"
-          className="inline-block px-6 py-2.5 bg-[#8b4513] text-white font-bold rounded-lg hover:bg-[#a0522d] transition-colors text-sm"
-        >
-          Go Home
-        </Link>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/"
+            className="inline-block px-5 py-2 bg-[#8b4513] text-white font-bold rounded-lg hover:bg-[#a0522d] transition-colors text-xs font-mono"
+          >
+            &gt; Return Home
+          </Link>
+          <Link
+            href="/blog"
+            className="inline-block px-5 py-2 border border-[#8b4513] text-[#8b4513] font-bold rounded-lg hover:bg-[#8b451315] transition-colors text-xs font-mono"
+          >
+            &gt; Browse Articles
+          </Link>
+        </div>
       </div>
     </div>
   );

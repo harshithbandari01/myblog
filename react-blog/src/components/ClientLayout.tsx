@@ -6,6 +6,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
 import FirstVisitLoader from "@/components/FirstVisitLoader";
+import MatrixRain from "@/components/MatrixRain";
+import SiteWatermark from "@/components/SiteWatermark";
 import PageTransition from "@/components/PageTransition";
 
 interface ClientLayoutProps {
@@ -47,6 +49,8 @@ function InnerLayout({ children }: ClientLayoutProps) {
       <FirstVisitLoader onDone={handleLoaderDone} />
 
       <CustomCursor />
+      <MatrixRain opacity={0.035} />
+      <SiteWatermark />
 
       <div
         data-page-content="true"

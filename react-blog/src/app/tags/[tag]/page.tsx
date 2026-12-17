@@ -13,9 +13,21 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const title = `#${params.tag} Articles | Harshith Bandari`;
+  const description = `Cybersecurity articles and writeups tagged with #${params.tag}`;
+  const canonicalUrl = `https://harshithbandari01.github.io/myblog/tags/${params.tag}/`;
+
   return {
-    title: `#${params.tag} | H45H G4L4XY`,
-    description: `Posts tagged with ${params.tag}`,
+    title,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+    },
   };
 }
 

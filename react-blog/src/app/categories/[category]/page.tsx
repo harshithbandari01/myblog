@@ -33,10 +33,23 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const name = params.category.replace(/-/g, " ");
+  const title = `${name.charAt(0).toUpperCase() + name.slice(1)} Articles | Harshith Bandari`;
+  const description =
+    CAT_DESCRIPTIONS[params.category] ??
+    `Articles and writeups in ${name} category.`;
+  const canonicalUrl = `https://harshithbandari01.github.io/myblog/categories/${params.category}/`;
+
   return {
-    title: `${name.charAt(0).toUpperCase() + name.slice(1)} | H45H G4L4XY`,
-    description:
-      CAT_DESCRIPTIONS[params.category] ?? `Posts in ${name} category.`,
+    title,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+    },
   };
 }
 

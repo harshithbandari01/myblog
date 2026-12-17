@@ -3,23 +3,42 @@ import "./globals.css";
 import ClientLayout from "@/components/ClientLayout";
 
 export const metadata: Metadata = {
-  title: "H45H G4L4XY | Cybersecurity Blog",
+  metadataBase: new URL("https://harshithbandari01.github.io/myblog"),
+  title: {
+    default: "Harshith Bandari | Cybersecurity & Technical Blog",
+    template: "%s | Harshith Bandari",
+  },
   description:
-    "Cybersecurity Researcher | SOC Analyst | CTF Player — PicoCTF writeups, SOC learning, and security projects by HARSHITH.",
+    "Technical articles, cybersecurity explorations, network security, SOC concepts, web application security, CTF writeups, and practical experiments by Harshith Bandari.",
   keywords: [
+    "Harshith Bandari",
     "cybersecurity",
-    "CTF",
-    "SOC",
-    "PicoCTF",
-    "security research",
+    "network security",
+    "SOC operations",
+    "Wireshark",
+    "web application security",
+    "PicoCTF writeups",
+    "cryptography",
+    "Linux systems",
     "H45H G4L4XY",
   ],
-  authors: [{ name: "HARSHITH", url: "https://harshithbandari01.github.io/myblog" }],
+  authors: [{ name: "Harshith Bandari", url: "https://harshithbandari01.github.io/myblog" }],
+  alternates: {
+    canonical: "https://harshithbandari01.github.io/myblog",
+  },
   openGraph: {
-    title: "H45H G4L4XY | Cybersecurity Blog",
-    description: "Cybersecurity Researcher | SOC Analyst | CTF Player",
+    title: "Harshith Bandari | Cybersecurity & Technical Blog",
+    description:
+      "Technical articles, cybersecurity explorations, network security, SOC concepts, web application security, CTF writeups, and practical experiments by Harshith Bandari.",
     type: "website",
     url: "https://harshithbandari01.github.io/myblog",
+    siteName: "Harshith Bandari",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Harshith Bandari | Cybersecurity & Technical Blog",
+    description:
+      "Technical articles, cybersecurity explorations, network security, SOC concepts, web application security, CTF writeups, and practical experiments by Harshith Bandari.",
   },
 };
 

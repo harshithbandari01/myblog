@@ -4,6 +4,19 @@ export function cn(...inputs: ClassValue[]) {
   return clsx(inputs);
 }
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+/** Prefix root-relative asset paths with the configured GitHub Pages basePath. */
+export function withBasePath(assetPath: string): string {
+  if (assetPath.startsWith("/") && !assetPath.startsWith("//")) {
+    return `${BASE_PATH}${assetPath}`;
+  }
+  return assetPath;
+}
+
+export const PROFILE_IMAGE_SRC = withBasePath("/images/profile-eagle.jpg");
+export const WATERMARK_IMAGE_SRC = withBasePath("/images/eagle-watermark.png");
+
 export function formatDate(dateStr: string): string {
   if (!dateStr) return "";
   const date = new Date(dateStr);
@@ -14,6 +27,15 @@ export function formatDate(dateStr: string): string {
   });
 }
 
+export function formatCardDate(dateStr: string): string {
+  if (!dateStr) return "";
+  const date = new Date(dateStr);
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = date.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
+  const year = date.getFullYear();
+  return `${day} ${month} ${year}`;
+}
+
 export function slugify(str: string): string {
   return str
     .toLowerCase()
@@ -21,55 +43,38 @@ export function slugify(str: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
-export function getCategoryColor(category: string): string {
-  const colors: Record<string, string> = {
-    SOC: "#8b4513",
-    PicoCTF: "#00ccff",
-    "CTF Tips & Tricks": "#ff9900",
-    Projects: "#cc00ff",
-    Cryptography: "#00ccff",
-    "Web Exploitation": "#ff4444",
-    "Log Analysis": "#8b4513",
-    SIEM: "#8b4513",
-    DFIR: "#8b4513",
-    "Threat Hunting": "#8b4513",
-  };
-  return colors[category] ?? "#8b4513";
+// Consistent professional earthy accent
+export function getCategoryColor(_category?: string): string {
+  return "#8b4513";
 }
 
 export const NAV_ITEMS = [
   { label: "Home", href: "/" },
   { label: "Blog", href: "/blog" },
-  { label: "CTF Writeups", href: "/categories/picoctf" },
-  { label: "SOC Learning", href: "/categories/soc" },
-  { label: "Projects", href: "/categories/projects" },
-  { label: "Timeline", href: "/timeline" },
+  { label: "Categories", href: "/categories" },
+  { label: "Tags", href: "/tags" },
   { label: "About", href: "/about" },
 ];
 
 export const CATEGORY_TREE = {
   SOC: {
     color: "#8b4513",
-    icon: "🛡️",
-    description: "Security Operations Center learning path",
+    description: "Security Operations Center learning path and investigations",
     subcategories: ["Log Analysis", "SIEM", "DFIR", "Threat Hunting"],
   },
   PicoCTF: {
-    color: "#00ccff",
-    icon: "🚩",
-    description: "PicoCTF challenge writeups",
+    color: "#8b4513",
+    description: "PicoCTF challenge solutions and vulnerability writeups",
     subcategories: ["Cryptography", "Web Exploitation"],
   },
   "CTF Tips & Tricks": {
-    color: "#ff9900",
-    icon: "⚡",
-    description: "General CTF tips and methodologies",
+    color: "#8b4513",
+    description: "General CTF methodologies and tactical challenge approaches",
     subcategories: [],
   },
   Projects: {
-    color: "#cc00ff",
-    icon: "💻",
-    description: "Personal cybersecurity projects",
-    subcategories: ["AI Assisted Network Monitoring"],
+    color: "#8b4513",
+    description: "Practical security lab experiments and technical projects",
+    subcategories: ["Lab Environment Setup", "Network Monitoring"],
   },
 };

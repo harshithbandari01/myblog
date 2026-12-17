@@ -1,42 +1,39 @@
 import Link from "next/link";
-import { Github, Linkedin, Shield, Terminal } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
+import ProfileAvatar from "@/components/ProfileAvatar";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer
-      className="mt-16 relative overflow-hidden bg-white border-t border-[#e0e0e0]"
-    >
-      <div className="max-w-7xl mx-auto px-6 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          {/* Brand */}
+    <footer className="mt-20 relative bg-[var(--bg)] border-t border-[var(--border)] font-mono">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+          {/* Author / Publication Identity */}
           <div>
-            <div className="flex items-center gap-2 mb-3">
-              <Shield className="w-5 h-5 text-[#8b4513]" />
-              <span className="font-bold text-[#8b4513]">
-                H45H_G4L4XY
+            <div className="flex items-center gap-2.5 mb-3">
+              <ProfileAvatar size="sm" />
+              <span className="font-bold text-sm text-[var(--text)]">
+                HARSHITH BANDARI
               </span>
             </div>
-            <p className="text-sm leading-relaxed text-[#666666]">
-              Cybersecurity Researcher | SOC Analyst | CTF Player.
-              <br />
-              Breaking things to understand how to protect them.
+            <p className="text-xs leading-relaxed text-[var(--muted)] max-w-sm">
+              Computer Science undergraduate exploring cybersecurity, network security, web application exploitation, and defensive systems engineering.
             </p>
           </div>
 
-          {/* Links */}
+          {/* Navigation Links */}
           <div>
-            <h3 className="text-sm font-semibold mb-3 text-[#8b4513]">
-              Navigation
+            <h3 className="text-xs font-bold uppercase tracking-wider mb-3 text-[#8b4513]">
+              Publication Index
             </h3>
-            <ul className="space-y-2 text-sm text-[#666666]">
+            <ul className="space-y-2 text-xs text-[var(--muted)]">
               {[
                 ["Home", "/"],
-                ["Blog", "/blog"],
-                ["CTF Writeups", "/categories/picoctf"],
-                ["SOC Learning", "/categories/soc"],
-                ["About", "/about"],
+                ["All Articles", "/blog"],
+                ["Categories", "/categories"],
+                ["Tags Index", "/tags"],
+                ["About Publication", "/about"],
               ].map(([label, href]) => (
                 <li key={href}>
                   <Link
@@ -50,17 +47,18 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Social */}
+          {/* External Profiles */}
           <div>
-            <h3 className="text-sm font-semibold mb-3 text-[#8b4513]">
+            <h3 className="text-xs font-bold uppercase tracking-wider mb-3 text-[#8b4513]">
               Connect
             </h3>
-            <div className="flex gap-3">
+            <div className="flex gap-2.5">
               <a
                 href="https://github.com/harshithbandari01"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg border border-[#e0e0e0] text-[#666666] hover:text-[#8b4513] hover:border-[#8b451333] transition-all"
+                className="p-2 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted)] hover:text-[#8b4513] hover:border-[#8b4513] transition-colors"
+                aria-label="GitHub Profile"
               >
                 <Github className="w-4 h-4" />
               </a>
@@ -68,22 +66,26 @@ export default function Footer() {
                 href="https://www.linkedin.com/in/bandari-harshith"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg border border-[#e0e0e0] text-[#666666] hover:text-[#8b4513] hover:border-[#8b451333] transition-all"
+                className="p-2 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted)] hover:text-[#8b4513] hover:border-[#8b4513] transition-colors"
+                aria-label="LinkedIn Profile"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
             </div>
+            <p className="text-[11px] text-[var(--muted-dim)] mt-3 leading-relaxed">
+              Open source blog repository hosted on GitHub Pages.
+            </p>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-3 border-t border-[#e0e0e0]">
-          <p className="text-xs font-mono text-[#999999]">
-            © {year} HARSHITH (H45H G4L4XY). All rights reserved.
+        {/* Bottom divider row */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[var(--border)] text-xs text-[var(--muted-dim)]">
+          <p>
+            © {year} Harshith Bandari. All technical writeups preserved.
           </p>
-          <div className="flex items-center gap-2 text-xs font-mono text-[#999999]">
-            <Terminal className="w-3 h-3 text-[#8b4513]" />
-            <span>Built with Next.js + ❤️ + caffeine</span>
-          </div>
+          <p>
+            Static Technical Publication • Built with Next.js &amp; Tailwind CSS
+          </p>
         </div>
       </div>
     </footer>

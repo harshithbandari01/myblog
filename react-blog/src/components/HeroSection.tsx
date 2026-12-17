@@ -1,91 +1,133 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useState, useEffect, useRef, useCallback } from "react";
+import {
+  ArrowRight,
+  BookOpen,
+  Layers,
+  Terminal,
+  Shield,
+  FileText,
+  Tag,
+  Quote,
+} from "lucide-react";
+
 const InteractiveTerminal = dynamic(() => import("./InteractiveTerminal"), {
   ssr: false,
 });
 
-// ── Rotating quotes ────────────────────────────────────────────────────────
+// ── Curated cybersecurity & engineering principles ─────────────────────────
 const QUOTES = [
   {
     text: "The quieter you become, the more you are able to hear.",
-    attr: "Kali Linux motto",
+    attr: "Security maxim",
   },
-  { text: "Security is not a product, but a process.", attr: "Bruce Schneier" },
   {
-    text: "Programs must be written for people to read.",
+    text: "Security is not a product, but a process.",
+    attr: "Bruce Schneier",
+  },
+  {
+    text: "Programs must be written for people to read, and only incidentally for machines to execute.",
     attr: "Harold Abelson",
   },
   {
-    text: "The only truly secure system is one that is powered off.",
-    attr: "Gene Spafford",
+    text: "Complexity is the enemy of security.",
+    attr: "Bruce Schneier",
   },
   {
-    text: "Hackers are breaking the systems for profit. Before, it was about intellectual curiosity.",
-    attr: "Kevin Mitnick",
+    text: "Understanding how systems break is the best way to learn how to build them resiliently.",
+    attr: "Defensive engineering principle",
   },
-  {
-    text: "Privacy is not something that I\u2019m merely entitled to, it\u2019s an absolute prerequisite.",
-    attr: "Marlon Brando",
-  },
-  { text: "Complexity is the enemy of security.", attr: "Bruce Schneier" },
 ];
 
 function QuoteBar() {
   const [idx, setIdx] = useState(0);
-  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
     const interval = setInterval(() => {
-      setVisible(false);
-      setTimeout(() => {
-        setIdx((i) => (i + 1) % QUOTES.length);
-        setVisible(true);
-      }, 400);
-    }, 6000);
+      setIdx((i) => (i + 1) % QUOTES.length);
+    }, 7000);
     return () => clearInterval(interval);
-  }, []);
+  }, [idx]);
 
   const q = QUOTES[idx];
   return (
-    <div
-      className="mb-6 border-l-2 pl-4 py-1"
-      style={{
-        borderColor: "var(--neon)",
-        opacity: visible ? 1 : 0,
-        transition: "opacity 0.4s ease",
-      }}
-    >
-      <p
-        className="text-xs md:text-sm font-mono leading-relaxed quote-fade"
-        style={{
-          color: "var(--muted)",
-          textShadow: "0 0 8px var(--neon-glow)",
-        }}
-      >
-        &ldquo;{q.text}&rdquo;
-      </p>
-      <p className="text-[10px] mt-1" style={{ color: "var(--muted-dim)" }}>
-        — {q.attr}
-      </p>
-    </div>
+    <figure className="w-full rounded-lg border border-[#e6e1da] border-l-[3px] border-l-[#8b4513] bg-[#faf8f5] px-4 py-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+      <div className="flex items-start gap-2.5 min-h-[3.25rem]">
+        <Quote
+          className="w-3.5 h-3.5 text-[#8b4513]/45 flex-shrink-0 mt-1"
+          aria-hidden="true"
+        />
+        <div className="flex-1 min-w-0">
+          <AnimatePresence mode="wait">
+            <motion.blockquote
+              key={idx}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              className="text-xs sm:text-[13px] font-mono leading-[1.6] text-[#2b2b2b]"
+            >
+              {q.text}
+            </motion.blockquote>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      <figcaption className="flex items-center justify-between gap-3 mt-2.5 pt-2 border-t border-[#ece7e1]">
+        <span className="text-[11px] font-mono text-[#8b4513] font-medium truncate">
+          — {q.attr}
+        </span>
+
+        {/* Minimal editorial selector dots */}
+        <div className="flex items-center gap-1.5" aria-label="Select quotation">
+          {QUOTES.map((item, i) => (
+            <button
+              key={item.text}
+              type="button"
+              onClick={() => setIdx(i)}
+              aria-label={`Show quote ${i + 1} of ${QUOTES.length}`}
+              aria-pressed={i === idx}
+              className={`h-1 rounded-full transition-all duration-200 ${
+                i === idx
+                  ? "w-4 bg-[#8b4513]"
+                  : "w-1.5 bg-[#d8d0c7] hover:bg-[#8b4513]/50"
+              }`}
+            />
+          ))}
+        </div>
+      </figcaption>
+    </figure>
   );
 }
 
-// ── Alias typing animation — HARSHITH is always static, only alias loops ──
-const ALIAS = "H45H G4L4XY";
-const TYPE_SPEED = 80;
-const DELETE_SPEED = 50;
-const PAUSE_AFTER_TYPED = 1200;
-const PAUSE_BEFORE_DELETE = 300;
+// ── Verified technical interest candidates supported by blog content ───────
+const ROLES = [
+  "Cybersecurity Enthusiast",
+  "Web Application Security",
+  "Network Security Enthusiast",
+  "SOC & Threat Detection",
+  "Security Automation with Python",
+  "UI/UX & Interaction Design",
+];
 
-type Phase = "typing" | "pausing" | "deleting" | "waiting";
+const TYPE_SPEED = 65;
+const DELETE_SPEED = 35;
+const PAUSE_AFTER_TYPED = 1500;
+const PAUSE_BEFORE_NEXT = 300;
 
-function HeroTyping() {
-  const [phase, setPhase] = useState<Phase>("typing");
+function AnimatedRole() {
+  const [index, setIndex] = useState(0);
   const [text, setText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const clear = useCallback(() => {
@@ -93,207 +135,174 @@ function HeroTyping() {
   }, []);
 
   useEffect(() => {
-    clear();
+    if (typeof window !== "undefined") {
+      const prefersReduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      setReducedMotion(prefersReduced);
+    }
+  }, []);
 
-    switch (phase) {
-      case "typing": {
-        if (text.length < ALIAS.length) {
-          timerRef.current = setTimeout(
-            () => setText(ALIAS.slice(0, text.length + 1)),
-            TYPE_SPEED,
-          );
-        } else {
-          timerRef.current = setTimeout(
-            () => setPhase("pausing"),
-            PAUSE_AFTER_TYPED,
-          );
-        }
-        break;
+  useEffect(() => {
+    if (reducedMotion) return;
+    clear();
+    const current = ROLES[index];
+
+    if (!isDeleting) {
+      if (text.length < current.length) {
+        timerRef.current = setTimeout(() => {
+          setText(current.slice(0, text.length + 1));
+        }, TYPE_SPEED);
+      } else {
+        timerRef.current = setTimeout(() => {
+          setIsDeleting(true);
+        }, PAUSE_AFTER_TYPED);
       }
-      case "pausing": {
-        setPhase("deleting");
-        break;
-      }
-      case "deleting": {
-        if (text.length > 0) {
-          timerRef.current = setTimeout(
-            () => setText((t) => t.slice(0, -1)),
-            DELETE_SPEED,
-          );
-        } else {
-          timerRef.current = setTimeout(
-            () => setPhase("typing"),
-            PAUSE_BEFORE_DELETE,
-          );
-        }
-        break;
-      }
-      case "waiting": {
-        timerRef.current = setTimeout(
-          () => setPhase("typing"),
-          PAUSE_BEFORE_DELETE,
-        );
-        break;
+    } else {
+      if (text.length > 0) {
+        timerRef.current = setTimeout(() => {
+          setText(text.slice(0, -1));
+        }, DELETE_SPEED);
+      } else {
+        setIsDeleting(false);
+        setIndex((prev) => (prev + 1) % ROLES.length);
+        timerRef.current = setTimeout(() => {}, PAUSE_BEFORE_NEXT);
       }
     }
+
     return clear;
-  }, [phase, text, clear]);
+  }, [text, isDeleting, index, clear, reducedMotion]);
+
+  if (reducedMotion) {
+    return (
+      <div className="text-lg sm:text-xl md:text-2xl font-bold text-[#8b4513] mb-5 font-mono">
+        Cybersecurity &amp; Systems Exploration
+      </div>
+    );
+  }
 
   return (
-    <>
-      {/* HARSHITH — always static, blazing neon green */}
-      <h1
-        className="text-5xl md:text-7xl font-bold mb-2 tracking-tight"
-        style={{
-          color: "#8b4513",
-          textShadow: "0 0 20px rgba(139,69,19,0.3)",
-        }}
-      >
-        HARSHITH
-      </h1>
-
-      {/* "alias" label */}
-      <div className="text-[var(--muted)] text-lg mb-1 font-mono">alias</div>
-
-      {/* H45H G4L4XY — types and deletes in a loop */}
-      <div
-        className="text-3xl md:text-5xl font-bold text-[var(--text)] mb-6 tracking-wider"
-        style={{ minHeight: "1.2em" }}
-      >
-        {text}
-        <span className="inline-block w-[3px] h-[0.8em] bg-[#8b4513] ml-[2px] align-middle animate-[blink_0.75s_step-end_infinite]" style={{ boxShadow: "0 0 8px #8b4513" }} />
-      </div>
-    </>
+    <div
+      className="text-lg sm:text-xl md:text-2xl font-bold text-[#8b4513] mb-5 font-mono flex items-center min-h-[2rem]"
+      aria-label="Professional Interests"
+    >
+      <span>{text}</span>
+      <span className="inline-block w-[3px] h-5 bg-[#8b4513] ml-1.5 animate-[blink_0.8s_step-end_infinite]" />
+    </div>
   );
 }
 
-const STATS = [
-  { label: "CTF Writeups", value: "25+", icon: "🚩" },
-  { label: "SOC Articles", value: "10+", icon: "🛡️" },
-  { label: "Projects", value: "5+", icon: "💻" },
-  { label: "Tags", value: "50+", icon: "🏷️" },
-];
-
-const SKILLS = [
-  "SIEM",
-  "Network Monitoring",
-  "CTF",
-  "PicoCTF",
-  "OSINT",
-  "Cryptography",
-  "Web Exploitation",
-  "Python",
-  "Nmap",
-  "Wireshark",
+// ── Publication metrics (no emojis) ────────────────────────────────────────
+const METRICS = [
+  { label: "Articles Published", value: "39+", icon: FileText },
+  { label: "Web Exploitation", value: "23", icon: Shield },
+  { label: "Cryptography", value: "10", icon: Terminal },
+  { label: "Indexed Topics", value: "90+", icon: Tag },
 ];
 
 export default function HeroSection() {
   return (
     <section className="relative pt-24 pb-16 px-4 md:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[85vh]">
-        {/* Left: Text content */}
-        <div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start min-h-[75vh]">
+        {/* Left: Author & Publication Header */}
+        <div className="flex flex-col">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            {/* Rotating quote bar */}
-            <QuoteBar />
+            {/* Subtle publication context badge */}
+            <div className="inline-flex items-center gap-2 text-xs font-mono px-3 py-1 rounded border mb-4 font-medium text-[var(--muted)] border-[var(--border)] bg-[var(--card)]">
+              <span>H45H G4L4XY</span>
+              <span className="text-[var(--border)]">•</span>
+              <span className="text-[#8b4513]">
+                Cybersecurity Knowledge Base
+              </span>
+            </div>
 
-            {/* Typing animation — loops forever */}
-            <HeroTyping />
+            {/* Primary Hero Heading: HARSHITH BANDARI */}
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#333333] mb-2 tracking-tight font-mono">
+              HARSHITH BANDARI
+            </h1>
 
-            <p className="text-[var(--muted)] text-base md:text-lg mb-8 max-w-lg leading-relaxed">
-              Cybersecurity Researcher &nbsp;|&nbsp; SOC Analyst &nbsp;|&nbsp;
-              CTF Player
+            {/* Rotating / Blinking professional identity */}
+            <AnimatedRole />
+
+            {/* Professional Author Introduction */}
+            <p className="text-[var(--text)] text-sm sm:text-base mb-8 max-w-xl leading-relaxed font-mono">
+              Computer Science undergraduate exploring cybersecurity, network
+              security, SOC operations, web application security, and security
+              automation. This blog documents practical experiments, technical
+              investigations, CTF writeups, and concepts learned while working
+              with security tools and modern technologies.
             </p>
 
-            {/* CTA buttons */}
-            <div className="flex flex-wrap gap-3 mb-10">
+            {/* CTA action buttons */}
+            <div className="flex flex-wrap items-center gap-3 mb-10">
               <Link
                 href="/blog"
-                className="px-5 py-2.5 rounded-lg font-bold text-sm transition-all duration-200"
-                style={{
-                  background: "rgba(139,69,19,0.15)",
-                  border: "1px solid rgba(139,69,19,0.5)",
-                  color: "#8b4513",
-                  boxShadow: "0 0 12px rgba(139,69,19,0.2), inset 0 0 12px rgba(139,69,19,0.05)",
-                }}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.background = "rgba(139,69,19,0.25)";
-                  (e.currentTarget as HTMLElement).style.boxShadow = "0 0 20px rgba(139,69,19,0.4), inset 0 0 20px rgba(139,69,19,0.1)";
-                }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLElement).style.background = "rgba(139,69,19,0.15)";
-                  (e.currentTarget as HTMLElement).style.boxShadow = "0 0 12px rgba(139,69,19,0.2), inset 0 0 12px rgba(139,69,19,0.05)";
-                }}
+                className="px-5 py-2.5 rounded-lg font-bold text-xs font-mono transition-all duration-200 inline-flex items-center gap-2 bg-[#8b4513] text-white hover:bg-[#a0522d] shadow-sm"
               >
-                Read Blog
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>Explore Articles</span>
               </Link>
               <Link
-                href="/categories/picoctf"
-                className="px-5 py-2.5 rounded-lg font-bold text-sm transition-all duration-200"
-                style={{
-                  border: "1px solid rgba(139,69,19,0.3)",
-                  color: "#a0522d",
-                  background: "transparent",
-                }}
+                href="/categories"
+                className="px-5 py-2.5 rounded-lg font-bold text-xs font-mono transition-all duration-200 inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--card)] text-[var(--text)] hover:border-[#8b4513] hover:text-[#8b4513]"
               >
-                CTF Writeups
+                <Layers className="w-3.5 h-3.5" />
+                <span>Browse Categories</span>
               </Link>
               <Link
                 href="/about"
-                className="px-5 py-2.5 rounded-lg font-bold text-sm transition-all duration-200"
-                style={{
-                  border: "1px solid rgba(139,69,19,0.2)",
-                  color: "var(--muted)",
-                  background: "transparent",
-                }}
+                className="px-4 py-2.5 rounded-lg text-xs font-mono text-[var(--muted)] hover:text-[#8b4513] transition-colors inline-flex items-center gap-1"
               >
-                About Me
+                <span>About publication</span>
+                <ArrowRight className="w-3 h-3" />
               </Link>
             </div>
 
-            {/* Skill tags */}
-            <div className="flex flex-wrap gap-2">
-              {SKILLS.map((s) => (
-                <span
-                  key={s}
-                  className="text-xs px-2 py-1 rounded border border-[var(--border)] text-[var(--muted)] hover:border-[var(--neon)] hover:text-[var(--neon)] transition-colors cursor-default"
+            {/* Publication Metrics */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-[#e8e4de]">
+              {METRICS.map(({ label, value, icon: Icon }) => (
+                <div
+                  key={label}
+                  className="rounded-lg p-3 bg-[#faf8f5] border border-[#e6e1da] shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:border-[#8b4513]/40 hover:bg-[#f5f1eb] hover:-translate-y-0.5 transition-all duration-200 group"
                 >
-                  {s}
-                </span>
+                  <div className="flex items-center gap-1.5 mb-1.5">
+                    <div className="w-5 h-5 rounded bg-white border border-[#e5dfd8] flex items-center justify-center text-[#8b4513] group-hover:border-[#8b4513]/30">
+                      <Icon className="w-3 h-3 text-[#8b4513]" />
+                    </div>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#777777] font-medium">
+                      {label}
+                    </span>
+                  </div>
+                  <div className="text-xl sm:text-2xl font-bold font-mono text-[#222222] tracking-tight group-hover:text-[#8b4513] transition-colors mt-0.5">
+                    {value}
+                  </div>
+                </div>
               ))}
             </div>
           </motion.div>
         </div>
 
-        {/* Right: Terminal widget */}
+        {/* Right: Quotes at top right + Interactive Terminal directly below */}
         <motion.div
-          initial={{ opacity: 0, x: 30 }}
+          initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-col gap-6"
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="flex flex-col gap-3.5 w-full"
         >
-          {/* Interactive terminal */}
+          {/* Quotes section horizontally aligned at the top right */}
+          <QuoteBar />
+
+          {/* Interactive Shell directly below quotes */}
           <InteractiveTerminal />
 
-          {/* Stats grid */}
-          <div className="grid grid-cols-2 gap-3">
-            {STATS.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-lg p-4 transition-all duration-300 border border-[#e0e0e0] bg-white hover:border-[#8b451333] hover:shadow-sm"
-              >
-                <div className="text-2xl mb-1">{stat.icon}</div>
-                <div className="text-2xl font-bold text-[#8b4513]">
-                  {stat.value}
-                </div>
-                <div className="text-xs text-[#777777]">{stat.label}</div>
-              </div>
-            ))}
-          </div>
+          <p className="text-[11px] font-mono text-[var(--muted-dim)] text-center">
+            Interactive terminal for blog navigation • Type{" "}
+            <span className="text-[#8b4513] font-semibold">help</span> to begin
+          </p>
         </motion.div>
       </div>
     </section>
